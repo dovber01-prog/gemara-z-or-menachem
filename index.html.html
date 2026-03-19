@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>כיתה ז׳ אור מנחם — פרק המניח</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&family=Noto+Serif+Hebrew:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060f;--bg2:#0f0c20;--ac:#a78bfa;--ac2:#7c3aed;--tx:#ede9fe;--tx2:#c4b5fd;--tx3:rgba(196,181,253,.5);--br:rgba(124,92,191,.3);--cd:rgba(255,255,255,.04);--cd2:rgba(255,255,255,.09);--grn:#4ade80;--red:#f87171;--gold:#fbbf24;--teal:#22d3ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Heebo',sans-serif;min-height:100vh}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--ac2);border-radius:3px}
+
+/* ── AUTH ── */
+#gate{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px}
+.abox{background:var(--bg2);border:1px solid var(--br);border-radius:20px;padding:36px;width:100%;max-width:400px}
+.alogo{text-align:center;margin-bottom:24px}
+.alogo span{font-size:48px;display:block;margin-bottom:6px}
+.alogo h1{font-family:'Frank Ruhl Libre',serif;font-size:22px;font-weight:900;color:var(--ac)}
+.alogo p{font-size:12px;color:var(--tx3);margin-top:3px}
+.atabs{display:flex;border-bottom:1px solid var(--br);margin-bottom:18px}
+.atab{flex:1;background:none;border:none;padding:10px;color:var(--tx3);font-family:'Heebo',sans-serif;font-size:14px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.atab.on{color:var(--ac);border-bottom-color:var(--ac);font-weight:700}
+.fg{margin-bottom:11px}
+.fg label{display:block;font-size:11px;color:var(--tx2);margin-bottom:4px;font-weight:700}
+.fg input,.fg select{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--br);border-radius:9px;padding:10px 12px;color:var(--tx);font-family:'Heebo',sans-serif;font-size:14px;outline:none;transition:border .2s}
+.fg input:focus,.fg select:focus{border-color:var(--ac)}
+.fg input::placeholder{color:rgba(200,200,200,.3)}
+.aerr{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);border-radius:7px;padding:9px;font-size:13px;color:#fca5a5;margin-bottom:10px;display:none}
+.abtn{width:100%;background:linear-gradient(135deg,var(--ac2),var(--ac));border:none;color:#fff;padding:12px;border-radius:10px;font-family:'Heebo',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px;transition:all .2s}
+.abtn:hover{opacity:.9;transform:translateY(-1px)}
+
+/* ── NAV ── */
+#nav{position:sticky;top:0;z-index:100;background:rgba(7,6,15,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--br);padding:0 14px;display:flex;align-items:center;gap:8px;height:54px;overflow-x:auto}
+#nav::-webkit-scrollbar{display:none}
+.nbrand{display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:8px}
+.nbrand b{font-family:'Frank Ruhl Libre',serif;font-size:15px;font-weight:900;color:var(--ac);white-space:nowrap}
+.nbrand small{font-size:10px;color:var(--tx3);display:block}
+.nl{background:none;border:none;color:var(--tx3);padding:6px 10px;border-radius:7px;font-family:'Heebo',sans-serif;font-size:12px;cursor:pointer;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.nl:hover{background:rgba(167,139,250,.15);color:var(--tx2)}
+.nl.on{background:rgba(167,139,250,.25);color:var(--ac);font-weight:700}
+.nav-user{display:flex;align-items:center;gap:7px;margin-right:auto;flex-shrink:0}
+.nav-av{font-size:18px}
+.nav-nm{font-size:12px;color:var(--tx2);max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbdg{font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700}
+.ba{background:linear-gradient(135deg,#ec4899,#be185d);color:#fff}
+.bs{background:rgba(99,102,241,.4);color:#a5b4fc}
+.bxs{background:var(--cd2);border:1px solid var(--br);color:var(--tx2);padding:4px 9px;border-radius:6px;font-family:'Heebo',sans-serif;font-size:11px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.bxs:hover{background:rgba(255,255,255,.12)}
+
+/* ── PAGES ── */
+.pg{display:none;padding:20px 14px;max-width:960px;margin:0 auto}
+.pg.on{display:block;animation:fu .3s ease}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sh h2{font-family:'Frank Ruhl Libre',serif;font-size:clamp(18px,4vw,30px);font-weight:900;background:linear-gradient(135deg,var(--tx),var(--ac));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sh p{color:var(--tx3);font-size:12px;margin-top:4px}
+.sh{margin-bottom:18px}
+
+/* ── COMPONENTS ── */
+.card{background:var(--cd);border:1px solid var(--br);border-radius:14px;padding:16px}
+.bp{background:linear-gradient(135deg,var(--ac2),var(--ac));border:none;color:#fff;padding:8px 18px;border-radius:9px;font-family:'Heebo',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:5px}
+.bp:hover{opacity:.9;transform:translateY(-1px)}
+.bs2{background:var(--cd2);border:1px solid var(--br);color:var(--tx2);padding:7px 14px;border-radius:8px;font-family:'Heebo',sans-serif;font-size:13px;cursor:pointer;transition:all .2s}
+.bs2:hover{background:rgba(255,255,255,.12)}
+.bd{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#fca5a5;padding:5px 11px;border-radius:7px;font-family:'Heebo',sans-serif;font-size:12px;cursor:pointer;transition:all .2s}
+.bd:hover{background:rgba(239,68,68,.22)}
+.fi{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--br);border-radius:9px;padding:9px 12px;color:var(--tx);font-family:'Heebo',sans-serif;font-size:13px;outline:none;transition:border .2s}
+.fi:focus{border-color:var(--ac)}
+.fi::placeholder{color:rgba(200,200,200,.25)}
+textarea.fi{resize:vertical;min-height:70px}
+.tag{display:inline-block;background:rgba(167,139,250,.15);border:1px solid rgba(167,139,250,.25);border-radius:5px;padding:2px 8px;font-size:11px;color:var(--tx2);margin:2px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+
+/* ── DAF TABS ── */
+.dtabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--br)}
+.dt{background:var(--cd);border:1px solid var(--br);color:var(--tx3);padding:5px 11px;border-radius:7px;font-family:'Heebo',sans-serif;font-size:12px;cursor:pointer;transition:all .2s}
+.dt:hover{border-color:var(--ac);color:var(--tx2)}
+.dt.on{background:rgba(167,139,250,.22);border-color:var(--ac);color:var(--ac);font-weight:700}
+
+/* ── GEMARA ── */
+.gsec{margin-bottom:14px;border-radius:13px;overflow:hidden}
+.ghd{padding:10px 15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ghd.mh{background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);border-radius:11px 11px 0 0}
+.ghd.gh{background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.38);border-radius:11px 11px 0 0}
+.mbdg{background:var(--teal);color:#000;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700}
+.gbdg{background:var(--ac2);color:#fff;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700}
+.gbody{padding:14px;border:1px solid var(--br);border-top:none;border-radius:0 0 11px 11px;background:var(--cd)}
+.aram{font-family:'Noto Serif Hebrew',serif;font-size:18px;line-height:2.1;color:var(--tx)}
+.kws{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.stbtn{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid rgba(167,139,250,.3);border-radius:7px;padding:5px 12px;color:var(--tx2);font-family:'Heebo',sans-serif;font-size:12px;cursor:pointer;margin-top:10px;transition:all .2s}
+.stbtn:hover{background:rgba(167,139,250,.12);border-color:var(--ac)}
+.st-wrap{display:none;margin-top:8px}
+.st-wrap.open{display:block}
+.st-slide{background:linear-gradient(135deg,rgba(124,58,237,.1),rgba(167,139,250,.07));border:1px solid rgba(167,139,250,.25);border-radius:10px;padding:12px;margin-bottom:7px;position:relative}
+.st-num{font-size:10px;color:var(--ac);font-weight:700;margin-bottom:4px}
+.st-txt{font-size:14px;line-height:1.85;color:var(--tx2)}
+/* edit-mode buttons on slides */
+.st-edit-btns{display:none;position:absolute;top:6px;left:6px;gap:4px}
+
+/* ── EDIT BANNER ── */
+.ebanner{background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.4);border-radius:9px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gold);flex-wrap:wrap}
+
+/* ── QUIZ ── */
+.qwrap{max-width:620px;margin:0 auto}
+.qpbar{height:6px;background:rgba(255,255,255,.07);border-radius:3px;margin-bottom:14px;overflow:hidden}
+.qpfill{height:100%;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:3px;transition:width .4s}
+.qq{font-family:'Frank Ruhl Libre',serif;font-size:18px;line-height:1.7;color:var(--tx);margin-bottom:15px}
+.qopt{background:var(--cd);border:1px solid var(--br);border-radius:10px;padding:11px 15px;cursor:pointer;margin-bottom:8px;font-size:14px;color:var(--tx);transition:all .2s;text-align:right;display:block;width:100%;font-family:'Heebo',sans-serif}
+.qopt:hover:not(:disabled){background:rgba(167,139,250,.12);border-color:var(--ac);transform:translateX(3px)}
+.qopt.ok{background:rgba(74,222,128,.12);border-color:#4ade80;color:#86efac}
+.qopt.bad{background:rgba(248,113,113,.1);border-color:#f87171;color:#fca5a5}
+.qopt:disabled{cursor:default}
+.qexp{border-radius:9px;padding:10px 14px;font-size:13px;margin-top:8px;line-height:1.7}
+.qexp.ok{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.22);color:#86efac}
+.qexp.bad{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.2);color:#fca5a5}
+.qnxt{background:rgba(167,139,250,.2);border:1px solid var(--ac);color:var(--ac);padding:8px 24px;border-radius:8px;font-family:'Heebo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:11px;transition:all .2s}
+.qnxt:hover{background:rgba(167,139,250,.33)}
+.qres{text-align:center;padding:32px 16px}
+.qres .bscore{font-size:62px;font-weight:900;font-family:'Frank Ruhl Libre',serif;color:var(--ac)}
+
+/* ── BUILDER ── */
+.lbl{display:block;font-size:11px;color:var(--tx2);font-weight:700;margin-bottom:4px}
+.frow{margin-bottom:11px}
+.qb-item{background:var(--cd);border:1px solid var(--br);border-radius:11px;padding:14px;margin-bottom:9px}
+.qb-q{font-weight:700;color:var(--tx);margin-bottom:7px;font-size:14px}
+.qb-opt{font-size:13px;color:var(--tx2);padding:3px 8px;border-radius:5px;margin-bottom:3px}
+.qb-opt.ok{background:rgba(74,222,128,.12);color:#86efac;font-weight:700}
+.sb-item{background:var(--cd);border:1px solid var(--br);border-radius:13px;padding:16px;margin-bottom:12px}
+.sb-icon{font-size:26px;margin-bottom:7px;display:block}
+.sb-title{font-family:'Frank Ruhl Libre',serif;font-size:18px;font-weight:700;color:var(--tx);margin-bottom:8px}
+.sb-body{font-size:14px;color:var(--tx2);line-height:1.85;white-space:pre-line;margin-bottom:10px}
+.stbl{width:100%;border-collapse:collapse;font-size:13px}
+.stbl th{background:rgba(167,139,250,.18);padding:7px 11px;text-align:right;color:var(--tx2);font-weight:700;border:1px solid rgba(167,139,250,.18)}
+.stbl td{padding:7px 11px;border:1px solid rgba(167,139,250,.1)}
+
+/* ── POSTS ── */
+.post{background:var(--cd);border:1px solid var(--br);border-radius:13px;padding:16px;margin-bottom:11px}
+.post.pin{border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.03)}
+.pt{font-family:'Frank Ruhl Libre',serif;font-size:17px;color:var(--tx);margin-bottom:6px}
+.pc{font-size:13px;color:var(--tx2);line-height:1.8;white-space:pre-line}
+
+/* ── ADMIN ── */
+.stat{background:var(--cd);border:1px solid var(--br);border-radius:12px;padding:15px;text-align:center}
+.stat .sn{font-size:32px;font-weight:900;color:var(--ac);font-family:'Frank Ruhl Libre',serif}
+.stat .sl{font-size:12px;color:var(--tx3);margin-top:2px}
+.utbl{width:100%;border-collapse:collapse}
+.utbl th{background:rgba(167,139,250,.17);padding:8px 11px;text-align:right;color:var(--tx2);font-size:12px;font-weight:700;border:1px solid rgba(167,139,250,.17)}
+.utbl td{padding:8px 11px;border:1px solid rgba(167,139,250,.09);font-size:12px}
+.utbl tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.alog{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.alog:last-child{border-bottom:none}
+.alog strong{color:var(--ac2)}
+
+/* ── PRES ── */
+.pdrop{min-height:260px;border:2px dashed var(--br);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px}
+.pitem{background:var(--cd);border:1px solid var(--br);border-radius:10px;padding:12px 15px;margin-bottom:8px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.pitem:hover{background:var(--cd2)}
+.pframe{width:100%;border:none;border-radius:13px;height:65vh;background:#fff}
+
+/* ── SUMMARY TABLE ── */
+.dtbl{width:100%;border-collapse:collapse;font-size:13px}
+.dtbl th{background:rgba(167,139,250,.18);padding:8px 11px;text-align:right;color:var(--tx2);font-weight:700;border:1px solid rgba(167,139,250,.18)}
+.dtbl td{padding:8px 11px;border:1px solid rgba(167,139,250,.1)}
+.dtbl td:first-child{font-family:'Noto Serif Hebrew',serif;font-size:14px;font-weight:700}
+
+/* ── HOME ── */
+.hero{text-align:center;padding:36px 14px 28px}
+.hero h1{font-family:'Frank Ruhl Libre',serif;font-size:clamp(24px,6vw,52px);font-weight:900;background:linear-gradient(135deg,var(--tx),var(--ac),#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1;margin-bottom:7px}
+.hero p{font-size:14px;color:var(--tx3);margin-bottom:24px}
+.hcard{background:var(--cd);border:1px solid var(--br);border-radius:12px;padding:15px 12px;cursor:pointer;transition:all .25s;text-align:center}
+.hcard:hover{border-color:var(--ac);background:var(--cd2);transform:translateY(-2px)}
+.hcard .hi{font-size:30px;margin-bottom:6px;display:block}
+.hcard .ht{font-weight:700;color:var(--tx2);font-size:13px;margin-bottom:2px}
+.hcard .hd{font-size:11px;color:var(--tx3)}
+.qbox{background:var(--cd);border:1px solid var(--br);border-radius:13px;padding:20px;text-align:center;max-width:540px;margin:22px auto 0}
+.qbox .qt{font-family:'Noto Serif Hebrew',serif;font-size:17px;color:var(--tx);line-height:1.9}
+.qbox .qs{font-size:11px;color:var(--tx3);margin-top:5px}
+
+/* ── MODAL ── */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:500;display:none;align-items:center;justify-content:center;padding:16px}
+#modal.open{display:flex}
+.mbox{background:var(--bg2);border:1px solid var(--br);border-radius:16px;padding:24px;width:100%;max-width:640px;max-height:92vh;overflow-y:auto}
+.mbox h3{color:var(--ac);font-size:16px;margin-bottom:14px}
+.macts{display:flex;gap:9px;margin-top:13px}
+
+/* ── NOTIF ── */
+#notif{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(60px);background:linear-gradient(135deg,var(--ac2),var(--ac));color:#fff;padding:10px 22px;border-radius:9px;font-weight:700;font-size:13px;z-index:999;transition:transform .3s;white-space:nowrap}
+#notif.show{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:580px){.nl{font-size:11px;padding:5px 7px}.aram{font-size:15px}.pg{padding:13px 9px}}
+</style>
+</head>
+<body>
+<div id="notif"></div>
+
+<!-- ═══ AUTH ═══ -->
+<div id="gate">
+  <div class="abox">
+    <div class="alogo"><span>📚</span><h1>כיתה ז׳ אור מנחם</h1><p>פרק המניח — מסכת בבא קמא</p></div>
+    <div id="aerr" class="aerr"></div>
+    <div class="atabs">
+      <button class="atab on" id="tab-login-btn" onclick="switchTab('login')">כניסה</button>
+      <button class="atab" id="tab-reg-btn" onclick="switchTab('reg')">הרשמה</button>
+    </div>
+    <div id="tab-login">
+      <div class="fg"><label>שם משתמש</label><input id="lu" placeholder="שם משתמש"></div>
+      <div class="fg"><label>סיסמה</label><input id="lp" type="password" placeholder="סיסמה"></div>
+      <button class="abtn" onclick="doLogin()">כניסה ▶</button>
+    </div>
+    <div id="tab-reg" style="display:none">
+      <div class="fg"><label>שם מלא</label><input id="rn" placeholder="שם פרטי ומשפחה"></div>
+      <div class="fg"><label>שם משתמש (אנגלית)</label><input id="ru" placeholder="לדוגמה: david1"></div>
+      <div class="fg"><label>סיסמה</label><input id="rp" type="password" placeholder="לפחות 4 תווים"></div>
+      <button class="abtn" onclick="doReg()">הרשמה ✓</button>
+    </div>
+    <div style="margin-top:18px;text-align:center">
+      <div style="font-size:11px;color:var(--tx3);margin-bottom:8px">בחר ערכת נושא:</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button onclick="setTheme('dark',this)" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);border:2px solid transparent;border-radius:20px;padding:6px 14px;color:#fff;font-family:'Heebo',sans-serif;font-size:12px;cursor:pointer;transition:all .2s" id="th-dark">🌙 כהה</button>
+        <button onclick="setTheme('classic',this)" style="background:linear-gradient(135deg,#d4a843,#8b4513);border:2px solid transparent;border-radius:20px;padding:6px 14px;color:#fff;font-family:'Heebo',sans-serif;font-size:12px;cursor:pointer;transition:all .2s" id="th-classic">📜 עתיק</button>
+        <button onclick="setTheme('light',this)" style="background:linear-gradient(135deg,#2563eb,#7c3aed);border:2px solid transparent;border-radius:20px;padding:6px 14px;color:#fff;font-family:'Heebo',sans-serif;font-size:12px;cursor:pointer;transition:all .2s" id="th-light">☀️ בהיר</button>
+        <button onclick="setTheme('warm',this)" style="background:linear-gradient(135deg,#ea580c,#fbbf24);border:2px solid transparent;border-radius:20px;padding:6px 14px;color:#fff;font-family:'Heebo',sans-serif;font-size:12px;cursor:pointer;transition:all .2s" id="th-warm">🔥 חם</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ APP ═══ -->
+<div id="app" style="display:none">
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nbrand"><span style="font-size:20px">📚</span><div><b>פרק המניח</b><small>בבא קמא</small></div></div>
+  <button class="nl on" onclick="gp('home',this)">🏠</button>
+  <button class="nl" onclick="gp('gemara',this)">📜 גמרא</button>
+  <button class="nl" onclick="gp('summary',this)">📋 סיכום</button>
+  <button class="nl" onclick="gp('quiz',this)">🎯 חידון</button>
+  <button class="nl" onclick="gp('pres',this)">🎞 מצגות</button>
+  <button class="nl" onclick="gp('board',this)">📢 לוח</button>
+  <button class="nl" id="btn-admin" style="display:none" onclick="gp('admin',this)">⚙️ ניהול</button>
+  <button class="nl" id="btn-qb" style="display:none" onclick="gp('qbuilder',this)">🛠 בונה חידון</button>
+  <button class="nl" id="btn-sb" style="display:none" onclick="gp('sbuilder',this)">📝 בונה סיכום</button>
+  <div class="nav-user">
+    <span class="nav-av" id="nav-av">📖</span>
+    <div><div class="nav-nm" id="nav-nm"></div><span class="nbdg" id="nav-bdg"></span></div>
+    <button class="bxs" onclick="doLogout()">יציאה</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="pg-home" class="pg on">
+  <div class="hero">
+    <h1>פרק המניח</h1>
+    <p>מסכת בבא קמא • כיתה ז׳ אור מנחם</p>
+    <div class="g3" style="max-width:740px;margin:0 auto">
+      <div class="hcard" onclick="gp('gemara',null)"><span class="hi">📜</span><div class="ht">גמרא</div><div class="hd">כ״ז–ל״ו עם שטיינזלץ</div></div>
+      <div class="hcard" onclick="gp('summary',null)"><span class="hi">📋</span><div class="ht">סיכום</div><div class="hd">טבלאות לכל דף</div></div>
+      <div class="hcard" onclick="gp('quiz',null)"><span class="hi">🎯</span><div class="ht">חידון</div><div class="hd">בחן את עצמך</div></div>
+      <div class="hcard" onclick="gp('pres',null)"><span class="hi">🎞</span><div class="ht">מצגות</div><div class="hd">מצגות המנהל</div></div>
+      <div class="hcard" onclick="gp('board',null)"><span class="hi">📢</span><div class="ht">לוח</div><div class="hd">הודעות ועדכונים</div></div>
+    </div>
+    <div class="qbox">
+      <div class="qt">״הַמַּנִּיחַ אֶת הַכַּד בִּרְשׁוּת הָרַבִּים — פָּטוּר; וְאִם הוּזַק בָּהּ — חַיָּיב״</div>
+      <div class="qs">בבא קמא כ״ז ע״א</div>
+    </div>
+  </div>
+</div>
+
+<!-- GEMARA -->
+<div id="pg-gemara" class="pg">
+  <div class="sh"><h2>📜 גמרא — פרק המניח</h2><p>כ״ז ע״א עד ל״ו ע״א • לחץ "פירוש שטיינזלץ" לקרוא הסבר</p></div>
+  <div id="eb-g" class="ebanner" style="display:none">
+    ✏️ <b>מצב עריכה פעיל</b> — לחץ על הכפתורים הצהובים בכל סוגיה לעריכה
+    <button class="bd" style="margin-right:auto" onclick="toggleEM()">כבה עריכה</button>
+  </div>
+  <div class="dtabs" id="daf-tabs"></div>
+  <div id="daf-body"></div>
+</div>
+
+<!-- SUMMARY -->
+<div id="pg-summary" class="pg">
+  <div class="sh"><h2>📋 סיכום וטבלאות</h2><p>לכל דף — טבלת הלכות ומושגי מפתח</p></div>
+  <div id="eb-s" class="ebanner" style="display:none">
+    ✏️ <b>מצב עריכה — סיכומים</b> — לחץ על הכפתורים לעריכה
+    <button class="bd" style="margin-right:auto" onclick="toggleEM()">כבה עריכה</button>
+  </div>
+  <div class="dtabs" id="sum-tabs"></div>
+  <div id="sum-body"></div>
+  <div id="csum-section" style="display:none;margin-top:22px">
+    <div style="font-family:'Frank Ruhl Libre',serif;font-size:19px;font-weight:900;color:var(--ac);margin-bottom:14px">📝 סיכומים שלי</div>
+    <div id="csum-display"></div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="pg-quiz" class="pg">
+  <div class="sh"><h2>🎯 חידון פרק המניח</h2></div>
+  <div class="qwrap" id="quiz-area"></div>
+</div>
+
+<!-- PRESENTATIONS -->
+<div id="pg-pres" class="pg">
+  <div class="sh"><h2>🎞 מצגות</h2></div>
+  <div id="pres-upload-bar" style="display:none;margin-bottom:14px">
+    <div class="card" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <label class="bp" style="cursor:pointer">📤 העלה מצגת<input type="file" id="pf-input" accept=".pdf,.png,.jpg,.jpeg,.gif,.pptx,.ppt" style="display:none" onchange="uploadPres(this)"></label>
+      <span style="font-size:12px;color:var(--tx3)">PDF, תמונות, PowerPoint</span>
+    </div>
+  </div>
+  <div id="pv-wrap" style="display:none;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b style="color:var(--ac)" id="pv-name"></b>
+      <button class="bxs" onclick="closePV()">✕ סגור</button>
+    </div>
+    <iframe id="pv-frame" class="pframe"></iframe>
+  </div>
+  <div id="pres-list"></div>
+</div>
+
+<!-- BOARD -->
+<div id="pg-board" class="pg">
+  <div class="sh"><h2>📢 לוח הודעות</h2></div>
+  <div id="post-bar" style="display:none;margin-bottom:14px">
+    <button class="bp" onclick="toggleNP()">+ הודעה חדשה</button>
+  </div>
+  <div id="np-form" style="display:none;margin-bottom:14px" class="card">
+    <div style="font-weight:700;color:var(--ac);margin-bottom:11px">📝 הודעה חדשה</div>
+    <div class="frow"><input id="pt" class="fi" placeholder="כותרת..."></div>
+    <div class="frow"><textarea id="pc" class="fi" placeholder="תוכן..."></textarea></div>
+    <div style="display:flex;gap:8px;margin-top:4px"><button class="bp" onclick="submitPost()">פרסם</button><button class="bs2" onclick="toggleNP()">ביטול</button></div>
+  </div>
+  <div id="posts-list"></div>
+</div>
+
+<!-- QUIZ BUILDER -->
+<div id="pg-qbuilder" class="pg">
+  <div class="sh"><h2>🛠 בונה חידון</h2><p>צור שאלות — יתווספו לחידון לכל התלמידים</p></div>
+  <div class="card" style="margin-bottom:14px">
+    <div style="font-weight:700;color:var(--ac);margin-bottom:14px">➕ שאלה חדשה</div>
+    <div class="frow"><label class="lbl">השאלה</label><textarea id="qb-q" class="fi" placeholder="כתוב את השאלה..."></textarea></div>
+    <div class="frow"><label class="lbl">תשובה נכונה ✅</label><input id="qb-c" class="fi" placeholder="התשובה הנכונה..."></div>
+    <div class="frow"><label class="lbl">תשובות שגויות ❌</label>
+      <input id="qb-w1" class="fi" placeholder="שגויה 1..." style="margin-bottom:6px">
+      <input id="qb-w2" class="fi" placeholder="שגויה 2..." style="margin-bottom:6px">
+      <input id="qb-w3" class="fi" placeholder="שגויה 3...">
+    </div>
+    <div class="frow"><label class="lbl">הסבר (מה מופיע אחרי התשובה)</label><input id="qb-e" class="fi" placeholder="הסבר קצר..."></div>
+    <div class="frow"><label class="lbl">דף גמרא</label><input id="qb-d" class="fi" placeholder="לדוגמה: כז עא"></div>
+    <button class="bp" onclick="addQ()">✅ הוסף שאלה</button>
+  </div>
+  <div class="card">
+    <div style="font-weight:700;color:var(--ac);margin-bottom:12px">📋 שאלות שיצרת (<span id="qb-cnt">0</span>)</div>
+    <div id="qb-list"><div style="color:var(--tx3);text-align:center;padding:20px">עדיין לא הוספת שאלות</div></div>
+  </div>
+</div>
+
+<!-- SUMMARY BUILDER -->
+<div id="pg-sbuilder" class="pg">
+  <div class="sh"><h2>📝 בונה סיכום</h2><p>צור סיכומים — יופיעו בדף הסיכום</p></div>
+  <div class="card" style="margin-bottom:14px">
+    <div style="font-weight:700;color:var(--ac);margin-bottom:14px">➕ סיכום חדש</div>
+    <div class="frow"><label class="lbl">כותרת</label><input id="sb-title" class="fi" placeholder="כותרת הסיכום..."></div>
+    <div class="frow"><label class="lbl">תוכן</label><textarea id="sb-body" class="fi" style="min-height:110px" placeholder="כתוב את הסיכום..."></textarea></div>
+    <div class="frow"><label class="lbl">טבלת הלכות — כל שורה: מקרה | פסק</label>
+      <textarea id="sb-rules" class="fi" placeholder="נתקל ושבר | פטור&#10;נתקל ונחבל | חייב&#10;כיסה הבור | פטור"></textarea>
+    </div>
+    <div class="frow"><label class="lbl">אייקון (אמוג׳י)</label><input id="sb-icon" class="fi" placeholder="📋" style="max-width:80px"></div>
+    <button class="bp" onclick="addSum()">💾 שמור סיכום</button>
+  </div>
+  <div id="sb-list"></div>
+</div>
+
+<!-- ADMIN -->
+<div id="pg-admin" class="pg">
+  <div class="sh"><h2>⚙️ לוח ניהול</h2></div>
+
+  <!-- Edit mode toggle -->
+  <div class="card" style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+    <div>
+      <div style="font-weight:700;color:var(--ac);margin-bottom:3px">✏️ מצב עריכה גמרא וסיכום</div>
+      <div style="font-size:12px;color:var(--tx3)">הפעל כדי לערוך טקסטים, כותרות, ושקופיות שטיינזלץ</div>
+    </div>
+    <button class="bp" id="em-btn" onclick="toggleEM()">הפעל עריכה</button>
+  </div>
+
+  <!-- Design -->
+  <div class="card" style="margin-bottom:14px">
+    <div style="font-weight:700;color:var(--ac);margin-bottom:12px">🎨 עורך עיצוב</div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+      <div><label class="lbl">צבע ראשי</label><input type="color" id="dc-ac" value="#a78bfa" onchange="applyD()" style="width:44px;height:32px;border:1px solid var(--br);border-radius:7px;cursor:pointer;padding:2px;background:none"></div>
+      <div><label class="lbl">צבע רקע</label><input type="color" id="dc-bg" value="#07060f" onchange="applyD()" style="width:44px;height:32px;border:1px solid var(--br);border-radius:7px;cursor:pointer;padding:2px;background:none"></div>
+      <div><label class="lbl">גודל גמרא</label><input type="range" id="dc-fs" min="14" max="26" value="18" oninput="applyD()" style="width:120px;accent-color:var(--ac)"><span id="dc-fv" style="font-size:12px;color:var(--tx3)">18px</span></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="bp" onclick="saveD()">💾 שמור עיצוב</button>
+      <button class="bs2" onclick="resetD()">↩️ איפוס</button>
+    </div>
+  </div>
+
+  <div class="g3" id="adm-stats" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div style="font-weight:700;color:var(--ac);margin-bottom:11px">📡 פעילות אחרונה</div><div id="adm-log"></div></div>
+  <div class="card" style="margin-bottom:14px"><div style="font-weight:700;color:var(--ac);margin-bottom:11px">👥 משתמשים</div><div style="overflow-x:auto"><table class="utbl"><thead><tr><th>שם</th><th>משתמש</th><th>תפקיד</th><th>הצטרף</th><th>כניסות</th><th>פעיל לאחרונה</th><th></th></tr></thead><tbody id="adm-users"></tbody></table></div></div>
+  <div class="card"><div style="font-weight:700;color:var(--ac);margin-bottom:11px">📊 תוצאות חידון</div><div style="overflow-x:auto"><table class="utbl"><thead><tr><th>תלמיד</th><th>ניקוד</th><th>תאריך</th></tr></thead><tbody id="adm-qr"></tbody></table></div></div>
+</div>
+
+</div><!-- /app -->
+
+<!-- MODAL -->
+<div id="modal" onclick="if(event.target===this)closeM()">
+  <div class="mbox">
+    <h3 id="m-title">עריכה</h3>
+    <div id="m-body"></div>
+    <div class="macts">
+      <button class="bp" onclick="saveM()">💾 שמור</button>
+      <button class="bs2" onclick="closeM()">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════
+// DATA
+// ════════════════════════════════
+const DAFIM=[
+ {id:"27a",lb:"כ״ז ע״א",ti:"המניח כד",url:"https://www.sefaria.org/Bava_Kamma.27a",
+  secs:[
+   {id:"s27a1",tp:"m",lb:"משנה — המניח כד",
+    ar:"הַמַּנִּיחַ אֶת הַכַּד בִּרְשׁוּת הָרַבִּים, וּבָא אַחֵר וְנָתַקֵּל בָּהּ וּשְׁבָרָהּ — פָּטוּר; וְאִם הוּזַק בָּהּ — בַּעַל הַחָבִית חַיָּיב בְּנִזְקוֹ.",
+    st:["מי שהניח חבית ברשות הרבים ואדם נתקל ושברה — בעל הכד פטור על הכד.","אבל אם נחבל אותו אדם — חייב לשלם נזקיו, כי הניח מכשול ברשות הרבים."],
+    kw:["מניח כד","רשות הרבים","נתקל ושבר — פטור","נחבל — חייב"]},
+   {id:"s27a2",tp:"m",lb:"משנה — מדליק גדיש",
+    ar:"הַמַּדְלִיק אֶת הַגָּדִישׁ וּמָצָא בּוֹ כֵּלִים — רַבִּי יְהוּדָה אוֹמֵר: חַיָּב; וַחֲכָמִים אוֹמְרִים: אֵינוֹ מְשַׁלֵּם אֶלָּא דְּמֵי גָּדִישׁ.",
+    st:["מי שהצית גדיש ונמצאו שם כלים — ר׳ יהודה: חייב על הכל.","חכמים: משלם דמי הגדיש בלבד — לא ידע על הכלים."],
+    kw:["מדליק גדיש","ר׳ יהודה — חייב הכל","חכמים — גדיש בלבד"]},
+   {id:"s27a3",tp:"g",lb:"גמרא — מדוע פטור?",
+    ar:"גְּמָרָא: פָּטוּר מִתַּשְׁלוּמֵי הַכַּד. וְאִם הוּזַק — חַיָּיב, דְּאָמַר לֵיהּ: אַנְתְּ הוּא דְּאַנְּחַת לֵיהּ בִּרְשׁוּת הָרַבִּים.",
+    st:["הגמרא: פטור על שבירת הכד, חייב על חבלה.","אמרינן לו: אתה הנחת ברשות הרבים!"],
+    kw:["פטור על הכד","חייב על חבלה","אתה הנחת"]},
+   {id:"s27a4",tp:"g",lb:"גמרא — רב יהודה ורבא",
+    ar:"רַב יְהוּדָה: הָיָה לוֹ לְהִסְתַּכֵּל. רָבָא: סוּמָא שֶׁנָּפַל לְבוֹר — הָכִי נָמֵי פָּטוּר? אֶלָּא: אַנְתְּ גַּרְמַת לֵיהּ.",
+    st:["רב יהודה: פטור כי 'היה לו להסתכל'.","רבא: עיוור שנפל לבור — בעל הבור פטור?!","רבא: הטעם — אתה גרמת לנזק."],
+    kw:["רב יהודה","רבא — קושיה מסומא","אתה גרמת"]}],
+  sum:{m:"המשנה הראשונה: מניח כד — פטור על שבר, חייב על חבלה.",
+   r:[{r:"נתקל ושבר",p:"פטור"},{r:"נתקל ונחבל",p:"חייב"},{r:"מדליק גדיש+כלים (ר׳ יהודה)",p:"חייב"},{r:"מדליק גדיש (חכמים)",p:"גדיש בלבד"}]}},
+
+ {id:"27b",lb:"כ״ז ע״ב",ti:"שור שנגח",url:"https://www.sefaria.org/Bava_Kamma.27b",
+  secs:[
+   {id:"s27b1",tp:"m",lb:"משנה — שור נגח פרה",ar:"שׁוֹר שֶׁנִּגַּח אֶת הַפָּרָה וְנִמְצָא עֻבָּרָהּ — מְשַׁלֵּם נֵזֶק הַפָּרָה וַחֲצִי נֵזֶק הַוָּלָד.",st:["שור נגח פרה ועובר בצידה — ספק.","פסק: נזק שלם על הפרה, חצי נזק על הוולד (ספק)."],kw:["שור נגח פרה","ספק ולד","חצי נזק"]},
+   {id:"s27b2",tp:"m",lb:"משנה — שני שוורים",ar:"הָיוּ שְׁנֵי שְׁוָרִים שֶׁנָּגְחוּ — הַגָּדוֹל מְשַׁלֵּם לַקָּטָן. שְׁוִין — חוֹלְקִין.",st:["גדול נגח קטן — גדול משלם.","שווים — חולקין."],kw:["גדול — משלם לקטן","שווים — חולקין"]},
+   {id:"s27b3",tp:"g",lb:"גמרא — רב פפא",ar:"אָמַר רַב פָּפָּא: לָא שְׁנָא תַּמִין וְלָא שְׁנָא מוּעָדִין — חוֹלְקִין.",st:["רב פפא: כששווים — חולקין, בין תמים ובין מועדים."],kw:["רב פפא","תמין ומועדין — חולקין"]}],
+  sum:{m:"נגיחות: ספק → חצי נזק. גדול נגח קטן → גדול משלם.",r:[{r:"ספק ולד",p:"חצי נזק"},{r:"גדול נגח קטן",p:"גדול משלם"},{r:"שווים",p:"חולקין"}]}},
+
+ {id:"28a",lb:"כ״ח ע״א",ti:"הבור ברה\"ר",url:"https://www.sefaria.org/Bava_Kamma.28a",
+  secs:[
+   {id:"s28a1",tp:"m",lb:"משנה — החופר בור",ar:"הַחוֹפֵר בּוֹר בִּרְשׁוּת הָרַבִּים וּבָא שׁוֹר וְנָפַל — חַיָּיב.",st:["מי שחפר בור ברשות הרבים ונפלה שם בהמה — חייב.","כולל בור, שיח, מערה, חריץ ונבך."],kw:["חופר בור","ברה\"ר — חייב"]},
+   {id:"s28a2",tp:"m",lb:"משנה — עומק הבור",ar:"הָיָה עֲשָׂרָה טְפָחִים וָמֵת — חַיָּיב; פָּחוֹת מִכֵּן וָמֵת — פָּטוּר; הוּזַק — חַיָּיב.",st:["10 טפחים ומת — חייב.","פחות מ-10 ומת — פטור.","נחבל בכל עומק — חייב."],kw:["10 טפחים — חייב","פחות — פטור","נחבל — חייב"]},
+   {id:"s28a3",tp:"g",lb:"גמרא — כיסה ומסר",ar:"כִּיסָּה כְּרָאוּי — פָּטוּר. מָסַר לָרַבִּים — פָּטוּר.",st:["כיסה כראוי — פטור.","מסר לרבים — פטור (הם שומרים עצמם)."],kw:["כיסה כראוי — פטור","מסר לרבים — פטור"]}],
+  sum:{m:"הבור — אחד מד׳ אבות הנזיקין. עומק, כיסוי ומסירה קובעים.",r:[{r:"בור 10 טפחים — מת",p:"חייב"},{r:"פחות מ-10 — מת",p:"פטור"},{r:"נחבל",p:"חייב"},{r:"כיסה כראוי",p:"פטור"},{r:"מסר לרבים",p:"פטור"}]}},
+
+ {id:"28b",lb:"כ״ח ע״ב",ti:"ד׳ שומרים",url:"https://www.sefaria.org/Bava_Kamma.28b",
+  secs:[
+   {id:"s28b1",tp:"m",lb:"משנה — ד׳ שומרים",ar:"אַרְבָּעָה שׁוֹמְרִין: שׁוֹמֵר חִנָּם, וְהַשּׁוֹאֵל, וְנוֹשֵׂא שָׂכָר, וְהַשּׂוֹכֵר. שׁוֹמֵר חִנָּם — נִשְׁבָּע וּפָטוּר. שׁוֹאֵל — מְשַׁלֵּם הַכֹּל.",st:["ד׳ שומרים: שומר חינם, שואל, נושא שכר, שוכר.","שומר חינם: נשבע ופטור. שואל: חייב על הכל."],kw:["שומר חינם — פטור","שואל — חייב הכל"]},
+   {id:"s28b2",tp:"m",lb:"משנה — נושא שכר ושוכר",ar:"נוֹשֵׂא שָׂכָר וְהַשּׂוֹכֵר — נִשְׁבָּעִין עַל הַשְּׁבוּרָה, הַשְּׁבוּיָה, הַמֵּתָה; מְשַׁלְּמִין הָאֲבֵדָה וְהַגְּנֵבָה.",st:["פטורים (נשבעים) על שבורה/שבויה/מתה.","חייבים על אבדה וגניבה."],kw:["שבורה/מתה — פטורים","אבדה/גניבה — חייבים"]},
+   {id:"s28b3",tp:"g",lb:"גמרא — עיקרון ההנאה",ar:"שׁוֹמֵר חִנָּם — לֵיכָּא הֲנָאָה. שׁוֹאֵל — אִיכָּא הֲנָאָה — מְשַׁלֵּם אֲפִילּוּ בְּאוֹנֶס.",st:["עיקרון: ככל שהנאתך גדולה — אחריותך גדולה.","שומר חינם לא נהנה → פטור. שואל נהנה → חייב גם באונס."],kw:["עיקרון הנאה","שואל — חייב גם באונס"]}],
+  sum:{m:"ד׳ שומרים — ככל שההנאה גדולה, האחריות גדולה.",r:[{r:"שומר חינם — אונס",p:"פטור"},{r:"שואל",p:"חייב הכל"},{r:"נושא שכר — אבדה/גניבה",p:"חייב"},{r:"שוכר",p:"כנושא שכר"}]}},
+
+ {id:"29a",lb:"כ״ט ע״א",ti:"שן ועין",url:"https://www.sefaria.org/Bava_Kamma.29a",
+  secs:[
+   {id:"s29a1",tp:"m",lb:"משנה — יוצא לחירות",ar:"עַל אֵלּוּ הַמַּכּוֹת יוֹצֵא לְחֵרוּת: עַל הָעַיִן, עַל הַשֵּׁן, עַל הַיָּד, עַל הָרֶגֶל.",st:["אדון שפגע בעבד ב-24 ראשי אברים — העבד משתחרר."],kw:["24 ראשי אברים","יוצא לחירות"]},
+   {id:"s29a2",tp:"g",lb:"גמרא — מקור",ar:"מְנָא הָנֵי מִילֵּי? ״וְכִי יַכֶּה אִישׁ אֶת עֵין עַבְדּוֹ... לְחָפְשִׁי יְשַׁלְּחֶנּוּ״.",st:["מקור מהתורה: שמות כ״א.","'וכי יכה... לחפשי ישלחנו.'"],kw:["שמות כ״א","לחפשי ישלחנו"]}],
+  sum:{m:"פגיעה ב-24 ראשי אברים → יוצא לחירות.",r:[{r:"הכה עין/שן/יד/רגל",p:"יוצא לחירות"},{r:"פגיעה שאינה ראש אבר",p:"לא יוצא"}]}},
+
+ {id:"29b",lb:"כ״ט ע״ב",ti:"חמשה דברי החובל",url:"https://www.sefaria.org/Bava_Kamma.29b",
+  secs:[
+   {id:"s29b1",tp:"m",lb:"משנה — חמשה דברים",ar:"הַחוֹבֵל בַּחֲבֵרוֹ — חַיָּיב מִשּׁוּם חֲמִשָּׁה דְּבָרִים: נֵזֶק, צַעַר, רִפּוּי, שֶׁבֶת, וּבֹשֶׁת.",st:["חמשה תשלומים: (1) נזק — ירידת ערך הגוף. (2) צער — כאב. (3) ריפוי — הוצאות רפואה.","(4) שבת — אובדן הכנסה. (5) בושת — השפלה."],kw:["נזק","צער","ריפוי","שבת","בושת"]},
+   {id:"s29b2",tp:"g",lb:"גמרא — שבת ובושת",ar:"שֶׁבֶת — כְּשׁוֹמֵר קִשּׁוּאִין. בֹּשֶׁת — לְפִי הַמְבַיֵּשׁ וְהַמִּתְבַּיֵּשׁ.",st:["שבת: כשומר קישואים — עבודה קלה.","בושת: תלויה בשני הצדדים."],kw:["שבת — כשומר קישואין","בושת — לפי שני הצדדים"]}],
+  sum:{m:"חמשה דברי החובל — כל תשלום מחושב בנפרד.",r:[{r:"נזק",p:"כעבד נמכר"},{r:"צער",p:"לפי הכאב"},{r:"ריפוי",p:"הוצאות בפועל"},{r:"שבת",p:"כשומר קישואין"},{r:"בושת",p:"לפי שני הצדדים"}]}},
+
+ {id:"30a",lb:"ל׳ ע״א",ti:"חובל בעצמו",url:"https://www.sefaria.org/Bava_Kamma.30a",
+  secs:[
+   {id:"s30a1",tp:"m",lb:"משנה",ar:"הַחוֹבֵל בְּעַצְמוֹ — פָּטוּר; אֲחֵרִים שֶׁחָבְלוּ בוֹ — חַיָּיבִין.",st:["חובל בעצמו — פטור.","אחרים שחבלו — חייבים."],kw:["חובל בעצמו — פטור"]},
+   {id:"s30a2",tp:"g",lb:"גמרא — שוגג ומזיד",ar:"הַחוֹבֵל — בֵּין בְּשׁוֹגֵג בֵּין בְּמֵזִיד — חַיָּיב.",st:["שגגה ומזיד — שניהם חייבים."],kw:["שוגג ומזיד — שניהם חייבים"]}],
+  sum:{m:"חובל בעצמו — פטור. אחרים — חייבים. שגגה = מזיד.",r:[{r:"חובל בעצמו",p:"פטור"},{r:"אחרים",p:"חייבים"},{r:"שגגה/מזיד",p:"חייב"}]}},
+
+ {id:"30b",lb:"ל׳ ע״ב",ti:"בושת",url:"https://www.sefaria.org/Bava_Kamma.30b",
+  secs:[
+   {id:"s30b1",tp:"m",lb:"משנה",ar:"הַמְבַיֵּשׁ בִּדְבָרִים — פָּטוּר. הַמְבַיֵּשׁ בְּמַעֲשֶׂה — חַיָּיב.",st:["בדברים — פטור. במעשה — חייב."],kw:["בדברים — פטור","במעשה — חייב"]},
+   {id:"s30b2",tp:"g",lb:"גמרא",ar:"הַמְבַיֵּשׁ הָעֵרוֹם — פָּטוּר. הַמְבַיֵּשׁ הַיָּשֵׁן — חַיָּיב. יָשֵׁן שֶׁבִּיֵּשׁ — פָּטוּר.",st:["מבייש ערום — פטור. מבייש ישן — חייב. ישן שביש — פטור."],kw:["ערום — פטור","ישן — חייב"]}],
+  sum:{m:"בושת — תלויה במעשה ובשני הצדדים.",r:[{r:"בדברים",p:"פטור"},{r:"במעשה",p:"חייב"},{r:"מבייש ערום",p:"פטור"},{r:"מבייש ישן",p:"חייב"}]}},
+
+ {id:"31a",lb:"ל״א ע״א",ti:"שניים שנגחו",url:"https://www.sefaria.org/Bava_Kamma.31a",
+  secs:[
+   {id:"s31a1",tp:"m",lb:"משנה",ar:"שְׁנַיִם שֶׁהָיוּ מְהַלְּכִין וְנִתְקַלּוּ זֶה בָּזֶה — שְׁנֵיהֶם פְּטוּרִין.",st:["שניים נתקלו ברה\"ר — שניהם פטורים."],kw:["שניים נתקלו — פטורים"]},
+   {id:"s31a2",tp:"g",lb:"גמרא — רץ למצוה",ar:"רָץ לִדְבַר מִצְוָה — פָּטוּר. רָץ לִדְבַר הָרְשׁוּת — חַיָּיב.",st:["רץ למצוה — פטור. רץ לרשות — חייב."],kw:["מצוה — פטור","רשות — חייב"]}],
+  sum:{m:"שניים נגחו — שניהם פטורים. רץ למצוה — פטור.",r:[{r:"שניים נגחו",p:"שניהם פטורים"},{r:"רץ למצוה",p:"פטור"},{r:"רץ לרשות",p:"חייב"}]}},
+
+ {id:"31b",lb:"ל״א ע״ב",ti:"שותפין בנזק",url:"https://www.sefaria.org/Bava_Kamma.31b",
+  secs:[
+   {id:"s31b1",tp:"m",lb:"משנה",ar:"שְׁנַיִם שֶׁנָּגְחוּ כַּד — שְׁנֵיהֶם חַיָּיבִין. אֶחָד — זֶה חַיָּיב וְזֶה פָּטוּר.",st:["שניים שברו יחד — שניהם חייבים.","רק אחד — הוא לבדו חייב."],kw:["שניים שברו — חייבים","אחד שבר — הוא חייב"]},
+   {id:"s31b2",tp:"g",lb:"גמרא — ספק",ar:"שְׁנַיִם שֶׁנָּגְחוּ וְלֹא יָדַעְנוּ מִי — שְׁנֵיהֶם פְּטוּרִין.",st:["ספק מי נגח — שניהם פטורים.","המוציא מחברו עליו הראיה."],kw:["ספק — שניהם פטורים"]}],
+  sum:{m:"שותפין: יחד — חייבים. ספק — פטורים.",r:[{r:"שניים שברו יחד",p:"שניהם חייבים"},{r:"ספק מי נגח",p:"שניהם פטורים"}]}},
+
+ {id:"32a",lb:"ל״ב ע״א",ti:"גורם חיצוני",url:"https://www.sefaria.org/Bava_Kamma.32a",
+  secs:[
+   {id:"s32a1",tp:"m",lb:"משנה",ar:"הַמַּנִּיחַ כַּד בְּחָצֵר הַנִּיזָּק — וְנָפַל עָלָיו הַכּוֹתֶל — פָּטוּר.",st:["הניח כד בחצר הניזק, כותל נפל ושברו — פטור."],kw:["כותל נפל — פטור"]},
+   {id:"s32a2",tp:"g",lb:"גמרא",ar:"נָפַל מֵאֵלָיו — פָּטוּר. הִפִּילוֹ הָרוּחַ — פָּטוּר. הֶעֱמִידוֹ אַחֵר — חַיָּיב.",st:["נפל מאליו — פטור. רוח — פטור. אדם אחר — חייב."],kw:["גורם חיצוני — פטור","אדם אחר — חייב"]}],
+  sum:{m:"גורם חיצוני פוטר. אדם שהעמיד — חייב.",r:[{r:"כותל/רוח",p:"פטור"},{r:"אדם אחר",p:"חייב"}]}},
+
+ {id:"34a",lb:"ל״ד ע״א",ti:"גנב וגזלן",url:"https://www.sefaria.org/Bava_Kamma.34a",
+  secs:[
+   {id:"s34a1",tp:"m",lb:"משנה — גנב",ar:"הַגַּנָּב מְשַׁלֵּם כֶּפֶל. טָבַח וּמָכַר — אַרְבָּעָה וַחֲמִשָּׁה.",st:["גנב — כפל (פי 2). טבח/מכר שה — ארבעה. טבח/מכר שור — חמישה."],kw:["גנב — כפל","טבח שה — ארבעה","טבח שור — חמישה"]},
+   {id:"s34a2",tp:"g",lb:"גמרא",ar:"מַה טַּעַם? גַּנָּב אֵינוֹ מִתְיָרֵא מִבְּנֵי אָדָם.",st:["גנב חמור מגזלן — מפחד רק מהשם, לא מבני אדם."],kw:["גנב חמור מגזלן"]}],
+  sum:{m:"גנב — כפל. טבח/מכר — ד׳ וה׳.",r:[{r:"גנב",p:"כפל"},{r:"גנב + טבח שה",p:"ארבעה"},{r:"גנב + טבח שור",p:"חמישה"},{r:"גזלן",p:"רק הקרן"}]}},
+
+ {id:"35a",lb:"ל״ה ע״א",ti:"שן ורגל",url:"https://www.sefaria.org/Bava_Kamma.35a",
+  secs:[
+   {id:"s35a1",tp:"m",lb:"משנה",ar:"שֵׁן וָרֶגֶל — מוּעָדִין; שֵׁן לְאֹכֵל הָרָאוּי לָהּ; רֶגֶל לְשַׁבֵּר בִּדְרַךְ הִלּוּכָהּ.",st:["שן: מועדת לאכול. רגל: מועדת לשבר בהליכה. שניהם — נזק שלם."],kw:["שן — אוכל","רגל — שבר בהליכה","נזק שלם"]},
+   {id:"s35a2",tp:"g",lb:"גמרא — ברה\"ר",ar:"אָכְלָה בִּרְשׁוּת הָרַבִּים — פָּטוּר; הִזִּיקָה — חֲצִי נֵזֶק.",st:["שן ברה\"ר — פטור. רגל ברה\"ר — חצי נזק."],kw:["שן ברה\"ר — פטור","רגל ברה\"ר — חצי נזק"]}],
+  sum:{m:"שן ורגל מועדים. ברשות ניזק — נזק שלם. ברה\"ר — שן פטור, רגל חצי.",r:[{r:"שן ברשות ניזק",p:"נזק שלם"},{r:"שן ברה\"ר",p:"פטור"},{r:"רגל ברה\"ר",p:"חצי נזק"}]}},
+
+ {id:"35b",lb:"ל״ה ע״ב",ti:"צרורות",url:"https://www.sefaria.org/Bava_Kamma.35b",
+  secs:[
+   {id:"s35b1",tp:"m",lb:"משנה",ar:"הַצְּרוֹרוֹת שֶׁהִתִּיזָה רַגְלוֹ — חַיָּיב חֲצִי נֵזֶק.",st:["צרורות שהתיזה הרגל — חצי נזק."],kw:["צרורות — חצי נזק"]},
+   {id:"s35b2",tp:"g",lb:"גמרא",ar:"חֲצִי נֵזֶק צְרוֹרוֹת — גְּזֵרַת הַכָּתוּב.",st:["גזירת הכתוב — כך פסקה התורה."],kw:["גזירת כתוב"]}],
+  sum:{m:"צרורות — חצי נזק. גזירת כתוב.",r:[{r:"צרורות",p:"חצי נזק"}]}},
+
+ {id:"36a",lb:"ל״ו ע״א",ti:"סוף הפרק",url:"https://www.sefaria.org/Bava_Kamma.36a",
+  secs:[
+   {id:"s36a1",tp:"m",lb:"משנה",ar:"שׁוֹר שֶׁהָיָה מִתְחַכֵּךְ בְּכוֹתֶל וְנָפַל עַל הָאָדָם — פָּטוּר. נִתְכַּוֵּן לַחֲבֵרוֹ — פָּטוּר.",st:["שור שלא כיוון ונפל — פטור.","כיוון לאחד ופגע באחר — פטור."],kw:["לא כיוון — פטור"]},
+   {id:"s36a2",tp:"g",lb:"גמרא — כלל גדול",ar:"כׇּל הַמַּשְׁנֶה — יָדוֹ עַל הַתַּחְתּוֹנָה.",st:["כלל סיום הפרק: כל מי שמשנה — ידו על התחתונה."],kw:["כל המשנה — ידו על התחתונה"]}],
+  sum:{m:"סיום הפרק. שור שלא כיוון — פטור. כל המשנה — ידו על התחתונה.",r:[{r:"שור לא כיוון",p:"פטור"},{r:"המשנה",p:"ידו על התחתונה"}]}}
+];
+
+const BASE_QUIZ=[
+ {q:"מניח כד — נתקל ושבר, מה הדין?",o:["חייב","פטור","חצי","תלוי"],c:1,e:"פטור על הכד, חייב על חבלה.",d:"כ״ז ע״א"},
+ {q:"מה שאל רבא על רב יהודה?",o:["מדוע חייב?","עיוור שנפל לבור","מה עם שור?","מדוע פטור?"],c:1,e:"עיוור שנפל לבור — בעל הבור פטור?!",d:"כ״ז ע״א"},
+ {q:"שור נגח פרה + עובר — דין הוולד?",o:["נזק שלם","פטור","חצי נזק","שני שליש"],c:2,e:"ספק → חצי נזק.",d:"כ״ז ע״ב"},
+ {q:"כמה טפחים לחיוב מוות בבור?",o:["5","8","10","15"],c:2,e:"10 טפחים.",d:"כ״ח ע״א"},
+ {q:"כיסה הבור כראוי — מה הדין?",o:["חייב","פטור","חצי","תלוי"],c:1,e:"פטור.",d:"כ״ח ע״א"},
+ {q:"מי חייב גם באונס?",o:["שומר חינם","שואל","נושא שכר","שוכר"],c:1,e:"שואל — נהנה הכי הרבה.",d:"כ״ח ע״ב"},
+ {q:"כמה ראשי אברים משחררים עבד?",o:["10","18","24","36"],c:2,e:"24.",d:"כ״ט ע״א"},
+ {q:"כיצד מחשבים שבת?",o:["לפי שכרו","כשומר קישואין","לפי הרופא","לפי ביה\"ד"],c:1,e:"כשומר קישואין.",d:"כ״ט ע״ב"},
+ {q:"חובל בעצמו — הדין?",o:["חייב","פטור","חצי","תלוי"],c:1,e:"פטור.",d:"ל׳ ע״א"},
+ {q:"רץ למצוה ונגח — הדין?",o:["חייב","פטור","חצי","תלוי"],c:1,e:"פטור.",d:"ל״א ע״א"},
+ {q:"שניים שברו יחד — הדין?",o:["פטורים","שניהם חייבים","אחד חייב","ספק"],c:1,e:"שניהם חייבים.",d:"ל״א ע״ב"},
+ {q:"גנב טבח שה — כמה משלם?",o:["כפל","שלוש","ארבעה","חמישה"],c:2,e:"ארבעה.",d:"ל״ד ע״א"},
+ {q:"שן אכלה ברה\"ר — הדין?",o:["נזק שלם","חצי","פטור","תלוי"],c:2,e:"פטור.",d:"ל״ה ע״א"},
+ {q:"צרורות שהתיזה הרגל — הדין?",o:["נזק שלם","חצי","פטור","שני שליש"],c:1,e:"חצי נזק — גזירת כתוב.",d:"ל״ה ע״ב"}
+];
+
+// ════════════════════════════════
+// DB
+// ════════════════════════════════
+let DB={
+  users:{ormenachem:{dn:"אור מנחם",role:"admin",av:"👑",pw:"@@GemaraAdmin2025$$",j:today(),logins:0,seen:null}},
+  log:[],posts:[
+    {id:1,dn:"אור מנחם",av:"👑",title:"ברוכים הבאים!",body:"שלום! ברוכים הבאים לאתר פרק המניח של כיתה ז׳. כאן תמצאו גמרא, סיכומים, חידונים ועוד.",date:today(),pin:true},
+    {id:2,dn:"אור מנחם",av:"👑",title:"⚠️ מבחן שבועי",body:"שבוע הבא — מבחן על כ״ז–כ״ח. חזרו על הסיכומים!",date:today(),pin:false}
+  ],
+  npid:3, qr:[], pres:[],
+  ge:{},   // secId -> {ar, lb, kw}
+  se:{},   // secId -> [slides]
+  sue:{},  // dafId -> {m, r}
+  extra:{},// dafId -> [secs]
+  cq:[],   // custom questions
+  cs:[],   // custom summaries
+  de:{}    // design edits
+};
+function saveDB(){try{localStorage.setItem('gmr8',JSON.stringify(DB));}catch(e){notify('שגיאה בשמירה — נתונים גדולים מדי');}}
+function loadDB(){
+  try{
+    const s=localStorage.getItem('gmr8');
+    if(!s)return;
+    const d=JSON.parse(s);
+    DB=d;
+    if(!DB.users.ormenachem)DB.users.ormenachem={dn:"אור מנחם",role:"admin",av:"👑",pw:"@@GemaraAdmin2025$$",j:today(),logins:0,seen:null};
+    ['ge','se','sue','extra','de'].forEach(k=>{if(!DB[k])DB[k]={};});
+    ['cq','cs','pres','qr','log','posts'].forEach(k=>{if(!DB[k])DB[k]=[];});
+    if(!DB.npid)DB.npid=3;
+  }catch(e){}
+}
+
+// ════════════════════════════════
+// STATE
+// ════════════════════════════════
+let CU=null, EM=false, cDaf=0, cSum=0, qIdx=0, qScore=0, activeQ=[];
+let mSave=null; // modal save callback
+const isA=()=>CU?.role==='admin';
+
+// ════════════════════════════════
+// AUTH
+// ════════════════════════════════
+function switchTab(t){
+  document.getElementById('tab-login').style.display=t==='login'?'block':'none';
+  document.getElementById('tab-reg').style.display=t==='reg'?'block':'none';
+  document.getElementById('tab-login-btn').classList.toggle('on',t==='login');
+  document.getElementById('tab-reg-btn').classList.toggle('on',t==='reg');
+  document.getElementById('aerr').style.display='none';
+}
+function aerr(m){const e=document.getElementById('aerr');e.textContent=m;e.style.display='block';}
+function doLogin(){
+  const u=v('lu'),p=v('lp');
+  if(!u||!p){aerr('מלא את כל השדות');return;}
+  const uu=DB.users[u];
+  if(!uu){aerr('שם משתמש לא קיים');return;}
+  if(uu.pw!==p){aerr('סיסמה שגויה');return;}
+  uu.logins=(uu.logins||0)+1; uu.seen=nows();
+  log(u,'נכנס לאתר'); saveDB(); loginOK(u);
+}
+function doReg(){
+  const n=v('rn'),u=v('ru'),p=v('rp');
+  if(!n||!u||!p){aerr('מלא את כל השדות');return;}
+  if(p.length<4){aerr('סיסמה — לפחות 4 תווים');return;}
+  if(!/^[a-zA-Z0-9_]+$/.test(u)){aerr('שם משתמש — אנגלית ומספרים');return;}
+  if(DB.users[u]){aerr('שם משתמש תפוס');return;}
+  DB.users[u]={dn:n,role:'student',av:'📖',pw:p,j:today(),logins:1,seen:nows()};
+  log(u,'נרשם'); saveDB(); loginOK(u);
+}
+function loginOK(u){
+  CU={u,...DB.users[u]};
+  document.getElementById('gate').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('nav-av').textContent=CU.av;
+  document.getElementById('nav-nm').textContent=CU.dn;
+  const b=document.getElementById('nav-bdg');
+  b.textContent=CU.role==='admin'?'מנהל':'תלמיד';
+  b.className='nbdg '+(CU.role==='admin'?'ba':'bs');
+  if(isA()){
+    document.getElementById('btn-admin').style.display='block';
+    document.getElementById('btn-qb').style.display='block';
+    document.getElementById('btn-sb').style.display='block';
+    document.getElementById('pres-upload-bar').style.display='block';
+    document.getElementById('post-bar').style.display='block';
+  }
+  applyDE();
+  initG(); initSum(); renderQStart(); initPres(); renderPosts();
+  if(isA()){renderQB();renderSB();}
+  notify('ברוך הבא, '+CU.dn+'! 🎉');
+}
+function doLogout(){log(CU.u,'יצא');saveDB();location.reload();}
+
+// ════════════════════════════════
+// NAV
+// ════════════════════════════════
+function gp(pg,btn){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.nl').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+pg).classList.add('on');
+  if(btn)btn.classList.add('on');
+  else document.querySelectorAll('.nl').forEach(x=>{if(x.getAttribute('onclick')&&x.getAttribute('onclick').includes("'"+pg+"'"))x.classList.add('on');});
+  if(pg==='admin')renderAdmin();
+  if(pg==='quiz')renderQStart();
+  if(pg==='qbuilder')renderQB();
+  if(pg==='sbuilder')renderSB();
+  log(CU?.u,'ביקר: '+pg); saveDB();
+}
+
+// ════════════════════════════════
+// GEMARA
+// ════════════════════════════════
+function initG(){
+  document.getElementById('daf-tabs').innerHTML=DAFIM.map((d,i)=>`<button class="dt${i===0?' on':''}" onclick="showDaf(${i},this)">${d.lb}</button>`).join('');
+  renderDaf(0);
+}
+function showDaf(i,btn){
+  document.querySelectorAll('#daf-tabs .dt').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on'); cDaf=i; renderDaf(i);
+  log(CU?.u,'קרא: '+DAFIM[i].lb); saveDB();
+}
+function allSecs(i){const d=DAFIM[i];return[...d.secs,...(DB.extra[d.id]||[])];}
+function renderDaf(i){
+  const daf=DAFIM[i];
+  document.getElementById('eb-g').style.display=(EM&&isA())?'block':'none';
+  const secs=allSecs(i);
+  let h=`<div style="margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <span style="font-family:'Frank Ruhl Libre',serif;font-size:19px;font-weight:900;color:var(--tx)">${daf.lb} — ${daf.ti}</span>
+    <a href="${daf.url}" target="_blank" style="font-size:11px;color:var(--ac);border:1px solid var(--br);border-radius:6px;padding:2px 8px;text-decoration:none">📖 Sefaria ↗</a>
+    ${isA()&&EM?`<button class="bp" style="font-size:11px;padding:4px 11px;background:rgba(251,191,36,.3);border:1px solid rgba(251,191,36,.6);color:var(--gold)" onclick="openAddSec('`+daf.id+`')">+ הוסף סוגיה</button>`:''}
+  </div>`;
+  secs.forEach(s=>{
+    const ge=DB.ge[s.id]||{};
+    const ar=ge.ar||s.ar; const lb=ge.lb||s.lb; const kw=ge.kw||s.kw||[];
+    const slides=DB.se[s.id]||s.st||[];
+    const isM=s.tp==='m'; const isEx=!daf.secs.find(x=>x.id===s.id);
+    h+=`<div class="gsec">
+      <div class="ghd ${isM?'mh':'gh'}">
+        <span class="${isM?'mbdg':'gbdg'}">${isM?'משנה':'גמרא'}</span>
+        <span style="color:var(--${isM?'teal':'ac'});font-weight:700;font-size:13px">${lb}</span>
+        ${isA()&&EM?`<div style="margin-right:auto;display:flex;gap:5px;flex-wrap:wrap">
+          <button class="bxs" style="background:rgba(251,191,36,.22);border-color:rgba(251,191,36,.5);color:var(--gold)" id="btn-ar-${s.id}">✏️ ערוך גמרא</button>
+          <button class="bxs" id="btn-lb-${s.id}">✏️ כותרת</button>
+          <button class="bxs" id="btn-kw-${s.id}">🏷️ מילות מפתח</button>
+          ${isEx?`<button class="bd" id="btn-del-${s.id}">🗑️ מחק</button>`:''}
+        </div>`:''}
+      </div>
+      <div class="gbody">
+        <div class="aram" id="aram-${s.id}">${ar}</div>
+        <div class="kws">${kw.map(k=>`<span class="tag">${k}</span>`).join('')}</div>
+        <button class="stbtn" onclick="toggleSt(this)">📖 פירוש שטיינזלץ</button>
+        <div class="st-wrap">
+          ${slides.map((t,si)=>`
+            <div class="st-slide" id="sl-${s.id}-${si}">
+              <div class="st-num">📖 שקופית ${si+1}</div>
+              <div class="st-txt">${t}</div>
+              ${isA()?`<div class="st-edit-btns" style="${EM?'display:flex':''}" id="seb-${s.id}-${si}">
+                <button class="bxs" style="font-size:10px" id="btn-es-${s.id}-${si}">✏️</button>
+                <button class="bd" style="font-size:10px;padding:3px 7px" id="btn-ds-${s.id}-${si}">✕</button>
+              </div>`:''}
+            </div>`).join('')}
+
+      </div>
+    </div>`;
+  });
+  document.getElementById('daf-body').innerHTML=h;
+  // Attach events after render
+  if(isA()&&EM){
+    secs.forEach(s=>{
+      const ge=DB.ge[s.id]||{}; const isEx=!daf.secs.find(x=>x.id===s.id);
+      safeClick('btn-ar-'+s.id,()=>editAr(daf.id,s.id));
+      safeClick('btn-lb-'+s.id,()=>editLb(daf.id,s.id));
+      safeClick('btn-kw-'+s.id,()=>editKw(daf.id,s.id));
+      if(isEx)safeClick('btn-del-'+s.id,()=>delEx(daf.id,s.id));
+      const slides=DB.se[s.id]||s.st||[];
+      slides.forEach((_,si)=>{
+        safeClick('btn-es-'+s.id+'-'+si,()=>editSlide(daf.id,s.id,si));
+        safeClick('btn-ds-'+s.id+'-'+si,()=>delSlide(daf.id,s.id,si));
+      });
+      safeClick('btn-as-'+s.id,()=>addSlide(daf.id,s.id));
+    });
+  } else if(isA()){
+    // Always show add-slide button even without edit mode
+    secs.forEach(s=>{
+      safeClick('btn-as-'+s.id,()=>addSlide(daf.id,s.id));
+    });
+  }
+}
+function safeClick(id,fn){const el=document.getElementById(id);if(el)el.addEventListener('click',fn);}
+function toggleSt(btn){const w=btn.nextElementSibling;const o=w.classList.toggle('open');btn.textContent=o?'🔼 הסתר פירוש':'📖 פירוש שטיינזלץ';}
+
+// ════════════════════════════════
+// EDIT MODE
+// ════════════════════════════════
+function toggleEM(){
+  if(!isA()){notify('רק מנהל!');return;}
+  EM=!EM;
+  const btn=document.getElementById('em-btn');
+  btn.textContent=EM?'כבה עריכה':'הפעל עריכה';
+  btn.style.background=EM?'linear-gradient(135deg,#f59e0b,#b45309)':'';
+  renderDaf(cDaf); renderSum(cSum);
+  notify(EM?'✏️ מצב עריכה פעיל — עכשיו תראה כפתורים צהובים':'עריכה כובתה');
+}
+
+// ════════════════════════════════
+// EDIT FUNCTIONS (using modal)
+// ════════════════════════════════
+function getSec(dafId,secId){
+  const daf=DAFIM.find(d=>d.id===dafId);
+  return daf?.secs.find(s=>s.id===secId)||(DB.extra[dafId]||[]).find(s=>s.id===secId)||null;
+}
+function editAr(dafId,secId){
+  const s=getSec(dafId,secId);
+  const cur=DB.ge[secId]?.ar||s?.ar||'';
+  openM('✏️ עריכת טקסט ארמי',
+    `<div style="margin-bottom:6px;font-size:12px;color:var(--tx3)">${s?.lb||''}</div>
+     <textarea id="m-inp" class="fi" style="font-family:'Noto Serif Hebrew',serif;font-size:17px;min-height:150px">${cur}</textarea>`,
+    ()=>{
+      const val=document.getElementById('m-inp').value.trim();
+      if(!DB.ge[secId])DB.ge[secId]={};
+      DB.ge[secId].ar=val;
+      saveDB(); renderDaf(cDaf); notify('✅ גמרא עודכנה!');
+      log(CU.u,'ערך גמרא: '+secId);
+    }
+  );
+}
+function editLb(dafId,secId){
+  const s=getSec(dafId,secId);
+  const cur=DB.ge[secId]?.lb||s?.lb||'';
+  openM('✏️ עריכת כותרת',
+    `<input id="m-inp" class="fi" value="${cur.replace(/"/g,'&quot;')}">`,
+    ()=>{
+      const val=document.getElementById('m-inp').value.trim();
+      if(!DB.ge[secId])DB.ge[secId]={};
+      DB.ge[secId].lb=val;
+      saveDB(); renderDaf(cDaf); notify('✅ כותרת עודכנה!');
+    }
+  );
+}
+function editKw(dafId,secId){
+  const s=getSec(dafId,secId);
+  const cur=(DB.ge[secId]?.kw||s?.kw||[]).join(', ');
+  openM('🏷️ מילות מפתח',
+    `<div style="font-size:12px;color:var(--tx3);margin-bottom:6px">הפרד בפסיקים</div>
+     <input id="m-inp" class="fi" value="${cur.replace(/"/g,'&quot;')}">`,
+    ()=>{
+      const val=document.getElementById('m-inp').value.split(',').map(k=>k.trim()).filter(Boolean);
+      if(!DB.ge[secId])DB.ge[secId]={};
+      DB.ge[secId].kw=val;
+      saveDB(); renderDaf(cDaf); notify('✅ מילות מפתח עודכנו!');
+    }
+  );
+}
+function editSlide(dafId,secId,si){
+  const s=getSec(dafId,secId);
+  const slides=DB.se[secId]||s?.st||[];
+  openM('✏️ עריכת שקופית '+(si+1),
+    `<textarea id="m-inp" class="fi" style="min-height:90px">${slides[si]||''}</textarea>`,
+    ()=>{
+      const val=document.getElementById('m-inp').value.trim();
+      const s2=getSec(dafId,secId);
+      if(!DB.se[secId])DB.se[secId]=[...(s2?.st||[])];
+      DB.se[secId][si]=val;
+      saveDB(); renderDaf(cDaf); notify('✅ שקופית עודכנה!');
+    }
+  );
+}
+function addSlide(dafId,secId){
+  openM('➕ הוסף שקופית שטיינזלץ',
+    `<textarea id="m-inp" class="fi" style="min-height:90px" placeholder="טקסט השקופית..."></textarea>`,
+    ()=>{
+      const val=document.getElementById('m-inp').value.trim();
+      if(!val){notify('⚠️ לא ניתן לשמור ריק');return false;}
+      const s=getSec(dafId,secId);
+      if(!DB.se[secId])DB.se[secId]=[...(s?.st||[])];
+      DB.se[secId].push(val);
+      saveDB(); renderDaf(cDaf); notify('✅ שקופית נוספה!');
+    }
+  );
+}
+function delSlide(dafId,secId,si){
+  if(!confirm('למחוק שקופית זו?'))return;
+  const s=getSec(dafId,secId);
+  if(!DB.se[secId])DB.se[secId]=[...(s?.st||[])];
+  DB.se[secId].splice(si,1);
+  saveDB(); renderDaf(cDaf); notify('נמחק');
+}
+function delEx(dafId,secId){
+  if(!confirm('למחוק סוגיה זו לחלוטין?'))return;
+  DB.extra[dafId]=(DB.extra[dafId]||[]).filter(s=>s.id!==secId);
+  saveDB(); renderDaf(cDaf); notify('נמחק');
+}
+function openAddSec(dafId){
+  openM('➕ הוסף סוגיה לדף',
+    `<div class="frow"><label class="lbl">סוג</label>
+     <select id="m-tp" class="fi" style="font-family:'Heebo',sans-serif"><option value="m">משנה</option><option value="g">גמרא</option></select></div>
+     <div class="frow"><label class="lbl">כותרת</label><input id="m-lb" class="fi" placeholder="כותרת הסוגיה..."></div>
+     <div class="frow"><label class="lbl">טקסט ארמי</label><textarea id="m-ar" class="fi" style="font-family:'Noto Serif Hebrew',serif;font-size:16px;min-height:110px"></textarea></div>
+     <div class="frow"><label class="lbl">פירוש שטיינזלץ (שורה = שקופית)</label><textarea id="m-st" class="fi"></textarea></div>
+     <div class="frow"><label class="lbl">מילות מפתח (בפסיק)</label><input id="m-kw" class="fi" placeholder="מילה1, מילה2..."></div>`,
+    ()=>{
+      const lb=v('m-lb'),ar=document.getElementById('m-ar').value.trim();
+      if(!lb||!ar){notify('⚠️ מלא כותרת וטקסט ארמי');return false;}
+      const st=document.getElementById('m-st').value.split('\n').filter(Boolean);
+      const kw=v('m-kw').split(',').map(k=>k.trim()).filter(Boolean);
+      if(!DB.extra[dafId])DB.extra[dafId]=[];
+      DB.extra[dafId].push({id:dafId+'_'+Date.now(),tp:document.getElementById('m-tp').value,lb,ar,st,kw});
+      saveDB(); renderDaf(cDaf); notify('✅ סוגיה נוספה!');
+    }
+  );
+}
+
+// ════════════════════════════════
+// SUMMARY
+// ════════════════════════════════
+function initSum(){
+  document.getElementById('sum-tabs').innerHTML=DAFIM.map((d,i)=>`<button class="dt${i===0?' on':''}" onclick="showSum(${i},this)">${d.lb}</button>`).join('');
+  renderSum(0);
+}
+function showSum(i,btn){
+  document.querySelectorAll('#sum-tabs .dt').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on'); cSum=i; renderSum(i);
+  log(CU?.u,'סיכום: '+DAFIM[i].lb); saveDB();
+}
+function renderSum(i){
+  const daf=DAFIM[i];
+  const sue=DB.sue[daf.id]||{};
+  const mainTxt=sue.m||daf.sum.m;
+  const rules=sue.r||daf.sum.r;
+  document.getElementById('eb-s').style.display=(EM&&isA())?'block':'none';
+  const kws=[...new Set(allSecs(i).flatMap(s=>(DB.ge[s.id]?.kw||s.kw||[])))];
+  let h=`<div class="card" style="margin-bottom:12px">
+    <div style="font-weight:700;color:var(--ac);font-family:'Frank Ruhl Libre',serif;font-size:17px;margin-bottom:8px">
+      ${daf.lb} — ${daf.ti}
+      ${isA()&&EM?`<button class="bxs" style="font-size:11px;margin-right:8px" id="btn-sm-${daf.id}">✏️ ערוך סיכום</button>`:''}
+    </div>
+    <p style="color:var(--tx2);font-size:13px;line-height:1.9" id="sum-main-${daf.id}">${mainTxt}</p>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-weight:700;color:var(--ac);margin-bottom:10px">
+      ⚖️ טבלת הלכות
+      ${isA()&&EM?`<button class="bxs" style="font-size:11px;margin-right:8px" id="btn-sr-${daf.id}">✏️ ערוך טבלה</button>`:''}
+    </div>
+    <table class="dtbl"><thead><tr><th>מקרה</th><th>פסק</th></tr></thead>
+    <tbody>${rules.map(r=>`<tr><td>${r.r}</td><td style="color:${r.p.includes('חייב')?'var(--grn)':r.p.includes('פטור')?'var(--red)':'var(--tx)'};font-weight:600">${r.p}</td></tr>`).join('')}</tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div style="font-weight:700;color:var(--ac);margin-bottom:8px">🔑 מושגי מפתח</div>
+    <div>${kws.map(k=>`<span class="tag" style="font-size:12px;padding:3px 10px">${k}</span>`).join('')}</div>
+  </div>`;
+  document.getElementById('sum-body').innerHTML=h;
+  // Attach events
+  if(isA()&&EM){
+    safeClick('btn-sm-'+daf.id,()=>editSumMain(daf.id));
+    safeClick('btn-sr-'+daf.id,()=>editSumRules(daf.id));
+  }
+  // Show custom summaries
+  const cs=DB.cs||[];
+  const sec=document.getElementById('csum-section');
+  const disp=document.getElementById('csum-display');
+  if(cs.length&&sec&&disp){
+    sec.style.display='block';
+    disp.innerHTML=cs.map((s,i)=>`
+      <div class="sb-item">
+        <span class="sb-icon">${s.ic}</span>
+        <div class="sb-title">${s.ti}</div>
+        <div class="sb-body">${s.bo}</div>
+        ${s.ru&&s.ru.length?`<table class="stbl"><thead><tr><th>מקרה</th><th>פסק</th></tr></thead><tbody>${s.ru.map(r=>`<tr><td>${r.r}</td><td style="color:var(--grn);font-weight:600">${r.p}</td></tr>`).join('')}</tbody></table>`:''}
+      </div>`).join('');
+  } else if(sec)sec.style.display='none';
+}
+function editSumMain(dafId){
+  const cur=DB.sue[dafId]?.m||DAFIM.find(d=>d.id===dafId)?.sum.m||'';
+  openM('✏️ עריכת סיכום',
+    `<textarea id="m-inp" class="fi" style="min-height:110px">${cur}</textarea>`,
+    ()=>{
+      if(!DB.sue[dafId])DB.sue[dafId]={};
+      DB.sue[dafId].m=document.getElementById('m-inp').value.trim();
+      saveDB(); renderSum(cSum); notify('✅ סיכום עודכן!');
+    }
+  );
+}
+function editSumRules(dafId){
+  const rules=DB.sue[dafId]?.r||DAFIM.find(d=>d.id===dafId)?.sum.r||[];
+  const cur=rules.map(r=>`${r.r} | ${r.p}`).join('\n');
+  openM('✏️ עריכת טבלת הלכות',
+    `<div style="font-size:12px;color:var(--tx3);margin-bottom:6px">כל שורה: מקרה | פסק</div>
+     <textarea id="m-inp" class="fi" style="min-height:160px">${cur}</textarea>`,
+    ()=>{
+      const lines=document.getElementById('m-inp').value.split('\n').filter(Boolean);
+      const r=lines.map(l=>{const p=l.split('|');return{r:(p[0]||'').trim(),p:(p[1]||'').trim()};}).filter(x=>x.r);
+      if(!DB.sue[dafId])DB.sue[dafId]={};
+      DB.sue[dafId].r=r;
+      saveDB(); renderSum(cSum); notify('✅ טבלה עודכנה!');
+    }
+  );
+}
+
+// ════════════════════════════════
+// QUIZ
+// ════════════════════════════════
+function renderQStart(){
+  const total=BASE_QUIZ.length+(DB.cq||[]).length;
+  document.getElementById('quiz-area').innerHTML=`<div class="card" style="text-align:center;padding:38px 16px">
+    <div style="font-size:54px;margin-bottom:12px">🎯</div>
+    <h2 style="font-family:'Frank Ruhl Libre',serif;font-size:22px;color:var(--tx);margin-bottom:6px">חידון פרק המניח</h2>
+    <p style="color:var(--tx3);margin-bottom:6px">${BASE_QUIZ.length} שאלות מובנות${(DB.cq||[]).length?' + '+DB.cq.length+' שאלות שלי':''}</p>
+    <p style="color:var(--ac);font-weight:700;margin-bottom:20px">סה"כ ${total} שאלות</p>
+    <button class="bp" style="font-size:15px;padding:10px 32px" onclick="startQ()">▶ התחל</button>
+  </div>`;
+}
+function startQ(){
+  activeQ=[...BASE_QUIZ,...(DB.cq||[])];
+  qIdx=0; qScore=0; renderQ();
+}
+function renderQ(){
+  if(qIdx>=activeQ.length){finishQ();return;}
+  const q=activeQ[qIdx];
+  document.getElementById('quiz-area').innerHTML=`
+    <div class="qpbar"><div class="qpfill" style="width:${(qIdx/activeQ.length)*100}%"></div></div>
+    <div style="display:flex;justify-content:space-between;color:var(--tx3);font-size:11px;margin-bottom:12px">
+      <span>שאלה ${qIdx+1}/${activeQ.length}</span><span>${q.d||''}</span><span>ניקוד: ${qScore}</span>
+    </div>
+    <div class="card" style="margin-bottom:12px"><div class="qq">${q.q}</div></div>
+    <div id="qopts">${q.o.map((o,i)=>`<button class="qopt" id="qo${i}" onclick="ansQ(${i})">${o}</button>`).join('')}</div>
+    <div id="qfb"></div>`;
+}
+function ansQ(idx){
+  const q=activeQ[qIdx]; const ok=idx===q.c; if(ok)qScore++;
+  q.o.forEach((_,i)=>{const el=document.getElementById('qo'+i);el.disabled=true;if(i===q.c)el.classList.add('ok');else if(i===idx)el.classList.add('bad');});
+  document.getElementById('qfb').innerHTML=`<div class="qexp ${ok?'ok':'bad'}">${ok?'✅ נכון!':'❌ לא נכון.'} ${q.e||''}</div>
+    <button class="qnxt" onclick="nextQ()">המשך ▶</button>`;
+}
+function nextQ(){qIdx++;renderQ();}
+function finishQ(){
+  const pct=Math.round((qScore/activeQ.length)*100);
+  DB.qr.push({s:CU.dn,sc:qScore+'/'+activeQ.length+' ('+pct+'%)',d:today()});
+  saveDB(); log(CU.u,'חידון: '+qScore+'/'+activeQ.length);
+  const e=pct>=80?'🏆':pct>=60?'⭐':'📚';
+  const m=pct>=80?'מצוין!':pct>=60?'טוב מאוד!':'כדאי לחזור';
+  document.getElementById('quiz-area').innerHTML=`<div class="qres card">
+    <div style="font-size:54px;margin-bottom:6px">${e}</div>
+    <div class="bscore">${qScore}/${activeQ.length}</div>
+    <div style="font-size:17px;color:var(--ac);margin:5px 0;font-weight:700">${m}</div>
+    <div style="color:var(--tx3);margin-bottom:16px">${pct}%</div>
+    <button class="bp" onclick="startQ()">🔄 נסה שוב</button>
+  </div>`;
+}
+
+// ════════════════════════════════
+// QUIZ BUILDER
+// ════════════════════════════════
+function addQ(){
+  if(!isA())return;
+  const q=v('qb-q'),c=v('qb-c'),w1=v('qb-w1'),w2=v('qb-w2'),w3=v('qb-w3'),e=v('qb-e'),d=v('qb-d');
+  if(!q||!c||!w1){notify('⚠️ מלא שאלה, תשובה נכונה ולפחות שגויה אחת');return;}
+  const wrongs=[w1,w2,w3].filter(Boolean);
+  const opts=[c,...wrongs];
+  for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
+  DB.cq.push({id:Date.now(),q,o:opts,c:opts.indexOf(c),e:e||'',d:d||''});
+  saveDB(); log(CU.u,'הוסיף שאלה');
+  ['qb-q','qb-c','qb-w1','qb-w2','qb-w3','qb-e','qb-d'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  renderQB(); notify('✅ שאלה נוספה לחידון!');
+}
+function renderQB(){
+  const el=document.getElementById('qb-list'); if(!el)return;
+  const cntEl=document.getElementById('qb-cnt'); if(cntEl)cntEl.textContent=(DB.cq||[]).length;
+  if(!(DB.cq||[]).length){el.innerHTML='<div style="color:var(--tx3);text-align:center;padding:20px">עדיין לא הוספת שאלות</div>';return;}
+  el.innerHTML=(DB.cq||[]).map((q,i)=>`
+    <div class="qb-item">
+      <div class="qb-q">${i+1}. ${q.q}</div>
+      ${q.o.map((o,oi)=>`<div class="qb-opt ${oi===q.c?'ok':''}">${oi===q.c?'✅':'❌'} ${o}</div>`).join('')}
+      ${q.e?`<div style="font-size:12px;color:var(--tx3);margin-top:5px;font-style:italic">💡 ${q.e}</div>`:''}
+      ${q.d?`<div style="font-size:11px;color:var(--tx3);margin-top:3px">📖 ${q.d}</div>`:''}
+      <div style="display:flex;gap:6px;margin-top:9px">
+        <button class="bd" id="qdel${i}">🗑️ מחק</button>
+        <button class="bxs" id="qedit${i}">✏️ ערוך</button>
+      </div>
+    </div>`).join('');
+  (DB.cq||[]).forEach((_,i)=>{
+    safeClick('qdel'+i,()=>{if(confirm('למחוק?')){DB.cq.splice(i,1);saveDB();renderQB();notify('נמחק');}});
+    safeClick('qedit'+i,()=>editQ(i));
+  });
+}
+function editQ(i){
+  const q=DB.cq[i];
+  document.getElementById('qb-q').value=q.q;
+  document.getElementById('qb-c').value=q.o[q.c];
+  const wrongs=q.o.filter((_,oi)=>oi!==q.c);
+  ['qb-w1','qb-w2','qb-w3'].forEach((id,wi)=>{const el=document.getElementById(id);if(el)el.value=wrongs[wi]||'';});
+  document.getElementById('qb-e').value=q.e||'';
+  document.getElementById('qb-d').value=q.d||'';
+  DB.cq.splice(i,1); saveDB(); renderQB();
+  notify('ערוך ולחץ "הוסף שאלה" לשמירה');
+}
+
+// ════════════════════════════════
+// SUMMARY BUILDER
+// ════════════════════════════════
+function addSum(){
+  if(!isA())return;
+  const ti=v('sb-title'),bo=document.getElementById('sb-body')?.value.trim(),ic=v('sb-icon')||'📋';
+  if(!ti||!bo){notify('⚠️ מלא כותרת ותוכן');return;}
+  const ru=(document.getElementById('sb-rules')?.value||'').split('\n').filter(Boolean).map(l=>{const p=l.split('|');return{r:(p[0]||'').trim(),p:(p[1]||'').trim()};}).filter(x=>x.r);
+  DB.cs.push({id:Date.now(),ti,bo,ru,ic});
+  saveDB(); log(CU.u,'הוסיף סיכום: '+ti);
+  ['sb-title','sb-body','sb-rules','sb-icon'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  renderSB(); renderSum(cSum); notify('✅ סיכום נשמר!');
+}
+function renderSB(){
+  const el=document.getElementById('sb-list'); if(!el)return;
+  if(!(DB.cs||[]).length){el.innerHTML='<div class="card" style="text-align:center;color:var(--tx3);padding:22px">אין סיכומים עדיין</div>';return;}
+  el.innerHTML=(DB.cs||[]).map((s,i)=>`
+    <div class="sb-item">
+      <span class="sb-icon">${s.ic}</span>
+      <div class="sb-title">${s.ti}</div>
+      <div class="sb-body">${s.bo}</div>
+      ${s.ru&&s.ru.length?`<table class="stbl"><thead><tr><th>מקרה</th><th>פסק</th></tr></thead><tbody>${s.ru.map(r=>`<tr><td>${r.r}</td><td style="color:var(--grn);font-weight:600">${r.p}</td></tr>`).join('')}</tbody></table>`:''}
+      <div style="display:flex;gap:6px;margin-top:11px">
+        <button class="bd" id="sdel${i}">🗑️ מחק</button>
+        <button class="bxs" id="sedit${i}">✏️ ערוך</button>
+      </div>
+    </div>`).join('');
+  (DB.cs||[]).forEach((_,i)=>{
+    safeClick('sdel'+i,()=>{if(confirm('למחוק?')){DB.cs.splice(i,1);saveDB();renderSB();renderSum(cSum);notify('נמחק');}});
+    safeClick('sedit'+i,()=>editS(i));
+  });
+}
+function editS(i){
+  const s=DB.cs[i];
+  document.getElementById('sb-title').value=s.ti;
+  document.getElementById('sb-body').value=s.bo;
+  document.getElementById('sb-rules').value=(s.ru||[]).map(r=>`${r.r} | ${r.p}`).join('\n');
+  document.getElementById('sb-icon').value=s.ic;
+  DB.cs.splice(i,1); saveDB(); renderSB();
+  notify('ערוך ולחץ "שמור סיכום"');
+}
+
+// ════════════════════════════════
+// PRESENTATIONS
+// ════════════════════════════════
+function initPres(){renderPL();}
+function renderPL(){
+  const el=document.getElementById('pres-list'); if(!el)return;
+  if(!(DB.pres||[]).length){el.innerHTML=`<div class="pdrop"><div style="font-size:48px;margin-bottom:12px">🎞</div><h3 style="color:var(--tx2);margin-bottom:6px">אין מצגות</h3><p style="color:var(--tx3);font-size:13px">${isA()?'העלה מהכפתור למעלה':'המתן שהמנהל יעלה'}</p></div>`;return;}
+  el.innerHTML=(DB.pres||[]).map((p,i)=>`<div class="pitem" onclick="viewP(${i})"><span style="font-size:24px">${p.tp==='pdf'?'📄':p.tp==='img'?'🖼':'📊'}</span><span style="flex:1;font-size:13px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.nm}</span><span style="font-size:11px;color:var(--tx3)">${p.dt}</span>${isA()?`<button class="bd" onclick="event.stopPropagation();delP(${i})" style="font-size:11px">מחק</button>`:''}</div>`).join('');
+}
+function uploadPres(inp){
+  if(!isA())return;
+  const f=inp.files[0]; if(!f)return;
+  const rd=new FileReader();
+  rd.onload=e=>{
+    DB.pres.push({nm:f.nm||f.name,data:e.target.result,tp:f.type.startsWith('image/')?'img':f.type==='application/pdf'?'pdf':'pptx',dt:today(),up:CU.dn});
+    saveDB(); log(CU.u,'העלה מצגת: '+f.name); renderPL(); notify('📤 הועלה!');
+  };rd.readAsDataURL(f); inp.value='';
+}
+function viewP(i){
+  const p=DB.pres[i]; document.getElementById('pv-name').textContent=p.nm;
+  const fr=document.getElementById('pv-frame');
+  if(p.tp==='pdf'||p.tp==='img')fr.src=p.data;
+  else fr.srcdoc=`<div style="font-family:Arial;text-align:center;padding:60px;background:#f5f5f5"><p style="font-size:17px">📊 ${p.nm}</p><a href="${p.data}" download="${p.nm}" style="display:inline-block;margin-top:20px;background:#7c3aed;color:white;padding:11px 22px;border-radius:8px;text-decoration:none">⬇️ הורד</a></div>`;
+  document.getElementById('pv-wrap').style.display='block';
+  log(CU.u,'פתח: '+p.nm); saveDB();
+}
+function closePV(){document.getElementById('pv-wrap').style.display='none';}
+function delP(i){if(!isA()||!confirm('למחוק?'))return;const n=DB.pres[i].nm;DB.pres.splice(i,1);saveDB();log(CU.u,'מחק: '+n);renderPL();notify('נמחק');}
+
+// ════════════════════════════════
+// BOARD
+// ════════════════════════════════
+function toggleNP(){const f=document.getElementById('np-form');f.style.display=f.style.display==='none'?'block':'none';}
+function submitPost(){
+  if(!isA())return;
+  const t=v('pt'),b=document.getElementById('pc')?.value.trim();
+  if(!t||!b){notify('מלא כותרת ותוכן');return;}
+  DB.posts.unshift({id:DB.npid++,dn:CU.dn,av:CU.av,title:t,body:b,date:today(),pin:false});
+  log(CU.u,'פרסם: '+t); saveDB();
+  document.getElementById('pt').value=''; document.getElementById('pc').value='';
+  document.getElementById('np-form').style.display='none';
+  renderPosts(); notify('פורסם!');
+}
+function renderPosts(){
+  const el=document.getElementById('posts-list'); if(!el)return;
+  const sorted=[...DB.posts].sort((a,b)=>(b.pin?1:0)-(a.pin?1:0));
+  el.innerHTML=sorted.map((p,i)=>`<div class="post${p.pin?' pin':''}">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px;flex-wrap:wrap;gap:5px">
+      <div style="display:flex;align-items:center;gap:7px"><span style="font-size:19px">${p.av}</span><b style="color:var(--tx2);font-size:13px">${p.dn}</b><span class="nbdg ba">מנהל</span>${p.pin?' <span style="color:var(--gold);font-size:11px">📌</span>':''}</div>
+      <span style="font-size:11px;color:var(--tx3)">${p.date}</span>
+    </div>
+    <div class="pt">${p.title}</div>
+    <div class="pc">${p.body}</div>
+    ${isA()?`<div style="display:flex;gap:5px;margin-top:9px">
+      <button class="bxs" id="ppin${i}">${p.pin?'📍 בטל':'📌 הצמד'}</button>
+      <button class="bxs" id="pedit${i}">✏️ ערוך</button>
+      <button class="bd" id="pdel${i}">🗑️</button>
+    </div>`:''}
+  </div>`).join('')||'<div class="card" style="text-align:center;color:var(--tx3)">אין הודעות</div>';
+  if(isA())sorted.forEach((p,i)=>{
+    safeClick('ppin'+i,()=>{p.pin=!p.pin;saveDB();renderPosts();});
+    safeClick('pedit'+i,()=>editPost(p.id));
+    safeClick('pdel'+i,()=>{if(confirm('למחוק?')){DB.posts=DB.posts.filter(x=>x.id!==p.id);saveDB();renderPosts();notify('נמחק');}});
+  });
+}
+function editPost(id){
+  const p=DB.posts.find(x=>x.id===id);
+  openM('✏️ ערוך הודעה',
+    `<div class="frow"><label class="lbl">כותרת</label><input id="m-inp" class="fi" value="${(p.title||'').replace(/"/g,'&quot;')}"></div>
+     <div class="frow"><label class="lbl">תוכן</label><textarea id="m-inp2" class="fi">${p.body||''}</textarea></div>`,
+    ()=>{
+      p.title=document.getElementById('m-inp').value.trim();
+      p.body=document.getElementById('m-inp2').value.trim();
+      saveDB(); renderPosts(); notify('✅ עודכן!');
+    }
+  );
+}
+
+// ════════════════════════════════
+// ADMIN
+// ════════════════════════════════
+function renderAdmin(){
+  const uc=Object.keys(DB.users).length, sc=Object.values(DB.users).filter(u=>u.role==='student').length;
+  document.getElementById('adm-stats').innerHTML=`
+    <div class="stat"><div class="sn">${uc}</div><div class="sl">👥 משתמשים</div></div>
+    <div class="stat"><div class="sn">${sc}</div><div class="sl">🎓 תלמידים</div></div>
+    <div class="stat"><div class="sn">${DB.posts.length}</div><div class="sl">📢 הודעות</div></div>
+    <div class="stat"><div class="sn">${(DB.qr||[]).length}</div><div class="sl">🎯 חידונים</div></div>
+    <div class="stat"><div class="sn">${(DB.pres||[]).length}</div><div class="sl">🎞 מצגות</div></div>
+    <div class="stat"><div class="sn">${(DB.log||[]).length}</div><div class="sl">📡 פעולות</div></div>`;
+  document.getElementById('adm-log').innerHTML=[...(DB.log||[])].reverse().slice(0,50).map(a=>`
+    <div class="alog"><span style="font-size:17px;margin-left:8px">${DB.users[a.u]?.av||'👤'}</span>
+    <div><div class="alog-a" style="font-size:12px;color:var(--tx)"><strong>${DB.users[a.u]?.dn||a.u}</strong> — ${a.ac}</div>
+    <div style="font-size:10px;color:var(--tx3);margin-top:1px">${a.t}</div></div></div>`).join('')||'<div style="color:var(--tx3);text-align:center;padding:14px">אין פעילות</div>';
+  document.getElementById('adm-users').innerHTML=Object.entries(DB.users).map(([u,d])=>`
+    <tr><td>${d.av} ${d.dn}</td><td style="color:var(--tx3)">${u}</td>
+    <td><span class="nbdg ${d.role==='admin'?'ba':'bs'}">${d.role==='admin'?'מנהל':'תלמיד'}</span></td>
+    <td style="color:var(--tx3)">${d.j||'?'}</td><td style="color:var(--ac)">${d.logins||0}</td>
+    <td style="color:var(--tx3)">${d.seen||'—'}</td>
+    <td>${u!=='ormenachem'?`<button class="bd" id="udel-${u}">הסר</button>`:''}</td></tr>`).join('');
+  Object.keys(DB.users).forEach(u=>{
+    if(u!=='ormenachem')safeClick('udel-'+u,()=>{if(confirm('להסיר?')){delete DB.users[u];saveDB();renderAdmin();notify('הוסר');}});
+  });
+  document.getElementById('adm-qr').innerHTML=(DB.qr||[]).length?[...(DB.qr||[])].reverse().map(r=>`<tr><td>${r.s}</td><td style="color:var(--grn);font-weight:700">${r.sc}</td><td style="color:var(--tx3)">${r.d}</td></tr>`).join(''):'<tr><td colspan="3" style="text-align:center;color:var(--tx3)">אין תוצאות</td></tr>';
+}
+
+// ════════════════════════════════
+// DESIGN
+// ════════════════════════════════
+function applyD(){
+  const ac=document.getElementById('dc-ac')?.value,bg=document.getElementById('dc-bg')?.value,fs=document.getElementById('dc-fs')?.value;
+  if(ac){document.documentElement.style.setProperty('--ac',ac);document.documentElement.style.setProperty('--ac2',ac);}
+  if(bg)document.documentElement.style.setProperty('--bg',bg);
+  if(fs){document.querySelectorAll('.aram').forEach(el=>el.style.fontSize=fs+'px');const el=document.getElementById('dc-fv');if(el)el.textContent=fs+'px';}
+}
+function saveD(){if(!isA())return;DB.de={ac:document.getElementById('dc-ac')?.value,bg:document.getElementById('dc-bg')?.value,fs:document.getElementById('dc-fs')?.value};saveDB();notify('💾 עיצוב נשמר!');}
+function resetD(){DB.de={};saveDB();['--ac','--ac2','--bg'].forEach(v=>document.documentElement.style.removeProperty(v));document.querySelectorAll('.aram').forEach(el=>el.style.fontSize='');notify('↩️ אופס');}
+function applyDE(){if(!DB.de?.ac)return;const d=DB.de;if(d.ac){document.documentElement.style.setProperty('--ac',d.ac);document.documentElement.style.setProperty('--ac2',d.ac);}if(d.bg)document.documentElement.style.setProperty('--bg',d.bg);if(d.fs)document.querySelectorAll('.aram').forEach(el=>el.style.fontSize=d.fs+'px');}
+
+// ════════════════════════════════
+// MODAL
+// ════════════════════════════════
+function openM(title, html, cb){
+  mSave=cb;
+  document.getElementById('m-title').textContent=title;
+  document.getElementById('m-body').innerHTML=html;
+  document.getElementById('modal').classList.add('open');
+  setTimeout(()=>{const el=document.getElementById('m-inp');if(el)el.focus();},80);
+}
+function saveM(){if(mSave){const r=mSave();if(r!==false){closeM();}}  }
+function closeM(){document.getElementById('modal').classList.remove('open');mSave=null;}
+
+// ════════════════════════════════
+// UTILS
+// ════════════════════════════════
+function v(id){return document.getElementById(id)?.value.trim()||'';}
+function log(u,ac){if(!u)return;(DB.log=DB.log||[]).push({u,ac,t:nows()});if(DB.log.length>700)DB.log=DB.log.slice(-700);}
+function nows(){return new Date().toLocaleDateString('he-IL')+' '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});}
+function today(){return new Date().toLocaleDateString('he-IL');}
+function notify(m){const e=document.getElementById('notif');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3200);}
+
+// THEMES
+const THEMES={
+  dark:{bg:'#07060f',bg2:'#0f0c20',ac:'#a78bfa',ac2:'#7c3aed',tx:'#ede9fe',tx2:'#c4b5fd',tx3:'rgba(196,181,253,.5)',br:'rgba(124,92,191,.3)'},
+  classic:{bg:'#1a0e00',bg2:'#241500',ac:'#d4a843',ac2:'#b8860b',tx:'#f5e8c8',tx2:'#e8d090',tx3:'rgba(232,208,144,.5)',br:'rgba(212,168,67,.35)'},
+  light:{bg:'#f0f4ff',bg2:'#e8eeff',ac:'#2563eb',ac2:'#1d4ed8',tx:'#1e1b4b',tx2:'#3730a3',tx3:'rgba(55,48,163,.55)',br:'rgba(37,99,235,.25)'},
+  warm:{bg:'#0d0906',bg2:'#1a1108',ac:'#fb923c',ac2:'#ea580c',tx:'#fff7ed',tx2:'#fed7aa',tx3:'rgba(253,215,170,.5)',br:'rgba(251,146,60,.3)'}
+};
+function setTheme(t,btn){
+  const th=THEMES[t]; if(!th)return;
+  Object.entries(th).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));
+  document.querySelectorAll('[id^="th-"]').forEach(el=>el.style.border='2px solid transparent');
+  if(btn)btn.style.border='2px solid white';
+  localStorage.setItem('gmr-theme',t);
+}
+// Load saved theme
+(()=>{const t=localStorage.getItem('gmr-theme');if(t)setTheme(t,document.getElementById('th-'+t));})();
+document.getElementById('lu').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('lp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+</script>
+</body>
+</html>
